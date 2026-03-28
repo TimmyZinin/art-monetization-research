@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Artist's Map &mdash; Monetizing Philosophical Art in the AI Age</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Space+Mono:ital@0;1&display=swap');
+
+  :root {
+    --cream: #f5f0e8;
+    --ink: #1a1a18;
+    --warm: #c4a882;
+    --rust: #a0522d;
+    --film: #2c2c2a;
+    --grain-opacity: 0.04;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    font-size: 18px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* Film grain overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.4'/%3E%3C/svg%3E");
+    opacity: var(--grain-opacity);
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  ::selection {
+    background: var(--warm);
+    color: var(--cream);
+  }
+
+  /* --- Typography --- */
+  h1, h2, h3, h4 {
+    font-weight: 300;
+    letter-spacing: 0.02em;
+  }
+
+  .mono {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* --- Hero --- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative;
+    border-bottom: 1px solid rgba(26,26,24,0.1);
+  }
+
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 2.5rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    line-height: 1.08;
+    font-weight: 300;
+    max-width: 14ch;
+    margin-bottom: 2rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    font-style: italic;
+    color: rgba(26,26,24,0.6);
+    max-width: 42ch;
+    line-height: 1.5;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 3rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(26,26,24,0.3);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.7; }
+  }
+
+  /* --- Navigation --- */
+  nav {
+    position: sticky;
+    top: 0;
+    background: var(--cream);
+    border-bottom: 1px solid rgba(26,26,24,0.08);
+    padding: 1rem 2rem;
+    z-index: 100;
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink);
+    opacity: 0.5;
+    transition: opacity 0.3s;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid transparent;
+  }
+
+  nav a:hover {
+    opacity: 1;
+    border-bottom-color: var(--rust);
+  }
+
+  /* --- Sections --- */
+  section {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  section + section {
+    border-top: 1px solid rgba(26,26,24,0.06);
+  }
+
+  .section-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--rust);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  section h2 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    margin-bottom: 1.8rem;
+    line-height: 1.15;
+  }
+
+  section h3 {
+    font-size: 1.35rem;
+    margin-top: 2.5rem;
+    margin-bottom: 0.8rem;
+    color: var(--rust);
+  }
+
+  section h4 {
+    font-size: 1rem;
+    font-family: 'Space Mono', monospace;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    margin-top: 1.8rem;
+    margin-bottom: 0.6rem;
+  }
+
+  p {
+    margin-bottom: 1rem;
+    font-size: 1.05rem;
+  }
+
+  /* --- Interlude (full-width quote) --- */
+  .interlude {
+    max-width: 100%;
+    background: var(--film);
+    color: var(--cream);
+    text-align: center;
+    padding: 6rem 2rem;
+    margin: 0;
+    border: none;
+  }
+
+  .interlude blockquote {
+    font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+    font-style: italic;
+    font-weight: 300;
+    max-width: 28ch;
+    margin: 0 auto 1.5rem;
+    line-height: 1.35;
+  }
+
+  .interlude cite {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-style: normal;
+    opacity: 0.5;
+  }
+
+  /* --- Cards --- */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+
+  .card {
+    background: rgba(26,26,24,0.02);
+    border: 1px solid rgba(26,26,24,0.08);
+    padding: 1.8rem;
+    transition: border-color 0.3s;
+  }
+
+  .card:hover {
+    border-color: var(--warm);
+  }
+
+  .card-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .card h4 {
+    margin-top: 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    margin-bottom: 0.5rem;
+  }
+
+  .card p {
+    font-size: 0.9rem;
+    color: rgba(26,26,24,0.7);
+    margin-bottom: 0.5rem;
+  }
+
+  .card .price {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--rust);
+  }
+
+  /* --- Tables --- */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 0.9rem;
+  }
+
+  thead {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: left;
+  }
+
+  th {
+    padding: 0.8rem 1rem;
+    border-bottom: 2px solid var(--ink);
+    font-weight: 400;
+  }
+
+  td {
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid rgba(26,26,24,0.08);
+    vertical-align: top;
+  }
+
+  tr:hover td {
+    background: rgba(196,168,130,0.06);
+  }
+
+  /* --- Lists --- */
+  ul, ol {
+    padding-left: 1.2rem;
+    margin-bottom: 1rem;
+  }
+
+  li {
+    margin-bottom: 0.4rem;
+    font-size: 0.95rem;
+  }
+
+  li::marker {
+    color: var(--warm);
+  }
+
+  /* --- Emphasis blocks --- */
+  .callout {
+    border-left: 3px solid var(--rust);
+    padding: 1.2rem 1.5rem;
+    margin: 2rem 0;
+    background: rgba(160,82,45,0.03);
+    font-style: italic;
+  }
+
+  .callout strong {
+    font-style: normal;
+  }
+
+  .honest {
+    border-left: 3px solid var(--ink);
+    padding: 1.2rem 1.5rem;
+    margin: 2rem 0;
+    background: rgba(26,26,24,0.02);
+    font-size: 0.92rem;
+  }
+
+  .honest::before {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    color: rgba(26,26,24,0.4);
+  }
+
+  [data-lang="en"] .honest::before { content: 'Honest Assessment'; }
+  [data-lang="ru"] .honest::before { content: 'Честная оценка'; }
+  [data-lang="tr"] .honest::before { content: 'Samimi Degerlendirme'; }
+
+  /* --- Timeline --- */
+  .timeline {
+    margin: 2rem 0;
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--warm);
+  }
+
+  .timeline-item {
+    margin-bottom: 2rem;
+    position: relative;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 0.5rem;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--rust);
+    transform: translateX(-3px);
+  }
+
+  .timeline-period {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 0.3rem;
+  }
+
+  /* --- Footer --- */
+  footer {
+    text-align: center;
+    padding: 4rem 2rem;
+    border-top: 1px solid rgba(26,26,24,0.08);
+  }
+
+  footer p {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(26,26,24,0.3);
+  }
+
+  /* --- Language Switcher --- */
+  .lang-switcher {
+    position: fixed;
+    top: 1rem;
+    right: 1.5rem;
+    z-index: 200;
+    display: flex;
+    gap: 0;
+    background: rgba(245, 240, 232, 0.92);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(26,26,24,0.1);
+    padding: 0.25rem;
+  }
+
+  .lang-switcher button {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: none;
+    border: 1px solid transparent;
+    color: var(--ink);
+    opacity: 0.4;
+    cursor: pointer;
+    padding: 0.35rem 0.6rem;
+    transition: opacity 0.3s, border-color 0.3s;
+    line-height: 1;
+  }
+
+  .lang-switcher button:hover {
+    opacity: 0.7;
+  }
+
+  .lang-switcher button.active {
+    opacity: 1;
+    border-color: var(--rust);
+    color: var(--rust);
+  }
+
+  /* --- Language visibility --- */
+  .lang-en, .lang-ru, .lang-tr {
+    transition: opacity 0.25s ease;
+  }
+
+  [data-lang="en"] .lang-en { display: block; }
+  [data-lang="en"] .lang-ru { display: none; }
+  [data-lang="en"] .lang-tr { display: none; }
+
+  [data-lang="ru"] .lang-en { display: none; }
+  [data-lang="ru"] .lang-ru { display: block; }
+  [data-lang="ru"] .lang-tr { display: none; }
+
+  [data-lang="tr"] .lang-en { display: none; }
+  [data-lang="tr"] .lang-ru { display: none; }
+  [data-lang="tr"] .lang-tr { display: block; }
+
+  /* Inline lang spans (for nav, hero, footer) */
+  [data-lang="en"] span.l-en,
+  [data-lang="en"] a.l-en { display: inline; }
+  [data-lang="en"] span.l-ru,
+  [data-lang="en"] a.l-ru,
+  [data-lang="en"] span.l-tr,
+  [data-lang="en"] a.l-tr { display: none; }
+
+  [data-lang="ru"] span.l-ru,
+  [data-lang="ru"] a.l-ru { display: inline; }
+  [data-lang="ru"] span.l-en,
+  [data-lang="ru"] a.l-en,
+  [data-lang="ru"] span.l-tr,
+  [data-lang="ru"] a.l-tr { display: none; }
+
+  [data-lang="tr"] span.l-tr,
+  [data-lang="tr"] a.l-tr { display: inline; }
+  [data-lang="tr"] span.l-en,
+  [data-lang="tr"] a.l-en,
+  [data-lang="tr"] span.l-ru,
+  [data-lang="tr"] a.l-ru { display: none; }
+
+  /* --- Responsive --- */
+  @media (max-width: 600px) {
+    section { padding: 3rem 1.5rem; }
+    .interlude { padding: 4rem 1.5rem; }
+    nav { gap: 1rem; }
+    .card-grid { grid-template-columns: 1fr; }
+    .lang-switcher { top: 0.5rem; right: 0.5rem; }
+  }
+
+  /* --- Print-friendly --- */
+  @media print {
+    body::after { display: none; }
+    nav { display: none; }
+    .hero { min-height: auto; }
+    .lang-switcher { display: none; }
+  }
+</style>
+</head>
+<body data-lang="en">
+
+<!-- ===================== LANGUAGE SWITCHER ===================== -->
+<div class="lang-switcher">
+  <button data-set-lang="en" class="active">EN</button>
+  <button data-set-lang="ru">RU</button>
+  <button data-set-lang="tr">TR</button>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<div class="hero">
+  <span class="hero-tag">
+    <span class="l-en">Research &amp; Strategy</span>
+    <span class="l-ru">Исследование и стратегия</span>
+    <span class="l-tr">Arastirma &amp; Strateji</span>
+  </span>
+  <h1>
+    <span class="l-en">The <em>Artist's</em> Map</span>
+    <span class="l-ru"><em>Карта</em> художника</span>
+    <span class="l-tr"><em>Sanatcinin</em> Haritasi</span>
+  </h1>
+  <p class="hero-sub">
+    <span class="l-en">How to sustain a life making philosophical art films, poetry, and music &mdash; and where AI fits without betraying the work.</span>
+    <span class="l-ru">Как выстроить жизнь, создавая философское кино, поэзию и музыку &mdash; и где место ИИ, чтобы не предать замысел.</span>
+    <span class="l-tr">Felsefi sanat filmleri, siir ve muzik yaparak hayatini nasil surdurebilirsin &mdash; ve yapay zeka eserlere ihanet etmeden nereye oturur.</span>
+  </p>
+  <span class="scroll-hint">
+    <span class="l-en">&darr; Scroll to explore</span>
+    <span class="l-ru">&darr; Листайте вниз</span>
+    <span class="l-tr">&darr; Kesfetmek icin kaydir</span>
+  </span>
+</div>
+
+<!-- ===================== NAV ===================== -->
+<nav>
+  <a href="#thesis" class="l-en">Thesis</a>
+  <a href="#thesis" class="l-ru">Тезис</a>
+  <a href="#thesis" class="l-tr">Tez</a>
+
+  <a href="#ai-cinema" class="l-en">AI &amp; Cinema</a>
+  <a href="#ai-cinema" class="l-ru">ИИ и кино</a>
+  <a href="#ai-cinema" class="l-tr">YZ &amp; Sinema</a>
+
+  <a href="#ai-music" class="l-en">AI &amp; Music</a>
+  <a href="#ai-music" class="l-ru">ИИ и музыка</a>
+  <a href="#ai-music" class="l-tr">YZ &amp; Muzik</a>
+
+  <a href="#ai-poetry" class="l-en">AI &amp; Poetry</a>
+  <a href="#ai-poetry" class="l-ru">ИИ и поэзия</a>
+  <a href="#ai-poetry" class="l-tr">YZ &amp; Siir</a>
+
+  <a href="#money-films" class="l-en">Monetizing Film</a>
+  <a href="#money-films" class="l-ru">Монетизация кино</a>
+  <a href="#money-films" class="l-tr">Film Geliri</a>
+
+  <a href="#money-poetry" class="l-en">Monetizing Poetry</a>
+  <a href="#money-poetry" class="l-ru">Монетизация поэзии</a>
+  <a href="#money-poetry" class="l-tr">Siir Geliri</a>
+
+  <a href="#money-music" class="l-en">Monetizing Music</a>
+  <a href="#money-music" class="l-ru">Монетизация музыки</a>
+  <a href="#money-music" class="l-tr">Muzik Geliri</a>
+
+  <a href="#grants" class="l-en">Grants</a>
+  <a href="#grants" class="l-ru">Гранты</a>
+  <a href="#grants" class="l-tr">Hibeler</a>
+
+  <a href="#audience" class="l-en">Audience</a>
+  <a href="#audience" class="l-ru">Аудитория</a>
+  <a href="#audience" class="l-tr">Kitle</a>
+
+  <a href="#models" class="l-en">Role Models</a>
+  <a href="#models" class="l-ru">Примеры</a>
+  <a href="#models" class="l-tr">Rol Modeller</a>
+
+  <a href="#roadmap" class="l-en">Roadmap</a>
+  <a href="#roadmap" class="l-ru">Дорожная карта</a>
+  <a href="#roadmap" class="l-tr">Yol Haritasi</a>
+</nav>
+
+<!-- ===================== THESIS ===================== -->
+<section id="thesis">
+  <span class="section-num">00</span>
+
+  <!-- ENGLISH -->
+  <div class="lang-en">
+    <h2>The Core Thesis</h2>
+    <p>You work across poetry, music, and cinema. You make philosophical films with a retro, French-cinema aesthetic. You care about consciousness and spirit. This is not a commercial formula &mdash; it's something rarer.</p>
+    <p>The good news: multi-disciplinary artists have <em>more</em> entry points into the economy than single-medium artists. The model isn't one big break. It's a constellation of revenue streams, each modest, adding up to a sustainable practice.</p>
+    <div class="callout">
+      <strong>The most realistic model for your niche:</strong> Apichatpong Weerasethakul &mdash; Thai filmmaker who finances cinema through European grants, shows video installations in museums, and sustains through the art world + festival circuit simultaneously. This dual-track (cinema + contemporary art) is the most proven path.
+    </div>
+    <p>AI is a tool &mdash; like a camera, like a pen. It can expand what one person can create alone. But it will never replace the philosophical vision that makes your work yours. The research below is honest about what it can and can't do.</p>
+  </div>
+
+  <!-- RUSSIAN -->
+  <div class="lang-ru">
+    <h2>Главный тезис</h2>
+    <p>Вы работаете на пересечении поэзии, музыки и кино. Вы снимаете философские фильмы с ретро-эстетикой французского кинематографа. Вам важны сознание и дух. Это не коммерческая формула &mdash; это нечто более редкое.</p>
+    <p>Хорошая новость: мультидисциплинарный художник имеет <em>больше</em> точек входа в экономику, чем автор, работающий в одном медиуме. Модель &mdash; не один большой прорыв. Это созвездие потоков дохода, каждый скромный, но вместе они складываются в устойчивую практику.</p>
+    <div class="callout">
+      <strong>Самая реалистичная модель для вашей ниши:</strong> Апичатпонг Вирасетакун &mdash; тайский режиссёр, который финансирует кино через европейские гранты, показывает видеоинсталляции в музеях и существует одновременно в мире искусства и на фестивальном кругу. Этот двойной путь (кино + современное искусство) &mdash; самый проверенный маршрут.
+    </div>
+    <p>ИИ &mdash; это инструмент, как камера, как перо. Он может расширить то, что один человек способен создать в одиночку. Но он никогда не заменит философское видение, которое делает вашу работу вашей. Исследование ниже честно рассказывает о том, что ИИ может и чего не может.</p>
+  </div>
+
+  <!-- TURKISH -->
+  <div class="lang-tr">
+    <h2>Ana Tez</h2>
+    <p>Siir, muzik ve sinema arasinda calisiyorsunuz. Retro, Fransiz sinema estetigi ile felsefi filmler cekiyorsunuz. Bilinc ve ruh sizin icin onemli. Bu ticari bir formul degil &mdash; cok daha nadir bir sey.</p>
+    <p>Iyi haber: cok disiplinli sanatcilar, tek bir alanda calisan sanatcilara gore ekonomiye <em>daha fazla</em> giris noktasina sahiptir. Model tek bir buyuk firsat degil. Her biri mutevazi olan, ama bir araya geldiklerinde surdurulebilir bir pratik olusturan gelir akislarinin bir takim yildizi.</p>
+    <div class="callout">
+      <strong>Nisiniz icin en gercekci model:</strong> Apichatpong Weerasethakul &mdash; Avrupa hibeleriyle sinemayi finanse eden, muzelerde video enstalasyonlar sergileyen ve sanat dunyasi ile festival cevresinde es zamanli var olan Taylandli yonetmen. Bu cift yollu yaklasim (sinema + cagdas sanat) en kanitlanmis rotadir.
+    </div>
+    <p>Yapay zeka bir arac &mdash; kamera gibi, kalem gibi. Bir kisinin tek basina yaratabileceklerini genisletebilir. Ama calismanizi sizin yapan felsefi vizyonun yerini asla alamaz. Asagidaki arastirma, yapay zekanin neler yapabilecegi ve yapamayacagi konusunda durust.</p>
+  </div>
+</section>
+
+<!-- ===================== INTERLUDE ===================== -->
+<div class="interlude">
+  <blockquote>&ldquo;Le cin&eacute;ma n'est pas un m&eacute;tier. C'est un art. Il ne signifie pas le travail d'&eacute;quipe. On est toujours seul; sur le plateau comme devant la page blanche.&rdquo;</blockquote>
+  <div style="margin-top: 0.8rem; font-size: 0.85rem; opacity: 0.6; font-style: italic; max-width: 32ch; margin-left: auto; margin-right: auto;">
+    <span class="l-en">&ldquo;The cinema is not a craft. It is an art. It does not mean teamwork. One is always alone; on the set as before the blank page.&rdquo;</span>
+    <span class="l-ru">&ldquo;Кино &mdash; это не ремесло. Это искусство. Оно не подразумевает командной работы. Ты всегда один: на площадке, как и перед чистой страницей.&rdquo;</span>
+    <span class="l-tr">&ldquo;Sinema bir zanaat degil. Bir sanattir. Ekip calismasi anlamina gelmez. Insan her zaman yalnizdir; sette de, bos sayfanin onunde de.&rdquo;</span>
+  </div>
+  <cite>Jean-Luc Godard</cite>
+</div>
+
+<!-- ===================== AI & CINEMA ===================== -->
+<section id="ai-cinema">
+  <span class="section-num">01</span>
+
+  <!-- ENGLISH -->
+  <div class="lang-en">
+    <h2>AI for Cinema</h2>
+    <p>The landscape of AI video generation has matured significantly. For a philosophical filmmaker with a meditative, atmospheric style &mdash; the current tools are surprisingly well-suited.</p>
+
+    <h3>The Tools</h3>
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-label">Best for Atmosphere</span>
+        <h4>MiniMax (Hailuo AI)</h4>
+        <p>Generates the most "cinematic" look by default. Up to 6 seconds per clip. Natural camera movements, filmic quality. Strong for slow, contemplative visuals.</p>
+        <span class="price">Free tier available &middot; From $10/mo</span>
+      </div>
+      <div class="card">
+        <span class="card-label">Most Versatile</span>
+        <h4>Runway Gen-3/4</h4>
+        <p>Text &amp; image to video, up to 10 seconds. Best for slow, atmospheric shots &mdash; which suits your style. Understands prompts like "16mm film grain, French New Wave, desaturated."</p>
+        <span class="price">From $28/mo (Pro) &middot; ~$50-100/mo realistic</span>
+      </div>
+      <div class="card">
+        <span class="card-label">Best Motion</span>
+        <h4>Kling</h4>
+        <p>Chinese competitor. Often better human movement than Runway. Up to 2 minutes (Master mode). Generous free tier.</p>
+        <span class="price">Free tier generous &middot; ~$8-10/mo full</span>
+      </div>
+      <div class="card">
+        <span class="card-label">Post-Production</span>
+        <h4>DaVinci Resolve</h4>
+        <p>Professional color grading, editing, grain simulation. Create Nouvelle Vague LUTs. Add 16mm texture, vignetting, light leaks. Not AI, but essential.</p>
+        <span class="price">Free (professional version)</span>
+      </div>
+      <div class="card">
+        <span class="card-label">Film Stock Emulation</span>
+        <h4>FilmConvert Nitrate</h4>
+        <p>Plugin that emulates specific film stocks: Kodak Tri-X 400 (B&amp;W), Kodak Vision3 500T (color). Adds authentic grain and color curves. The retro secret weapon.</p>
+        <span class="price">$159 one-time</span>
+      </div>
+      <div class="card">
+        <span class="card-label">Image Generation</span>
+        <h4>Midjourney</h4>
+        <p>Create concept art, storyboards, and reference images for your films. Best artistic quality of any image generator. Can emulate specific cinematographers' styles.</p>
+        <span class="price">From $10/mo</span>
+      </div>
+    </div>
+
+    <h3>The Recipe: AI Film in Nouvelle Vague Style</h3>
+    <ol>
+      <li>Storyboard 20-30 shots (text descriptions or sketches)</li>
+      <li>Generate each shot with MiniMax or Runway (5-15 attempts per shot, selecting the best)</li>
+      <li>Edit in DaVinci Resolve &mdash; jump cuts, long takes, nonlinear structure</li>
+      <li>Color grade with FilmConvert (Kodak film stock) + DaVinci fine-tuning</li>
+      <li>Add grain, flicker, vignetting, occasional light leaks</li>
+      <li>Record your own voice-over (poetry!), add AI-generated chamber music</li>
+      <li>Insert text cards between scenes (like Godard) in Akzidenz-Grotesk or Futura</li>
+    </ol>
+
+    <div class="honest">
+      <p><strong>What works now:</strong> Short films (3-7 min) assembled from AI clips. Meditative, slow cinema with voiceover works best &mdash; it hides AI's limitations (no dialogue needed, no complex motion).</p>
+      <p><strong>What doesn't work yet:</strong> Feature-length films with consistent characters. Dialogue scenes with lip sync. Action with multiple people. Maintaining a consistent style across 20+ minutes. Each generation "drifts."</p>
+      <p><strong>Festival-worthy?</strong> Yes. Sundance and Berlinale have screened AI content in short film programs (2024-2025). Cannes showed AI works in parallel sections. Festivals judge artistic vision and emotional impact &mdash; if AI is a tool for a specific vision (not a tech demo), it has a place. "The Frost" by Paul Trinca (2024) &mdash; fully AI-generated short &mdash; screened at multiple festivals.</p>
+    </div>
+  </div>
+
+  <!-- RUSSIAN -->
+  <div class="lang-ru">
+    <h2>ИИ для кинематографа</h2>
+    <p>Ландшафт генерации видео с помощью ИИ значительно повзрослел. Для философского режиссёра с медитативным, атмосферным стилем нынешние инструменты удивительно хорошо подходят.</p>
+
+    <h3>Инструменты</h3>
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-label">Лучший для атмосферы</span>
+        <h4>MiniMax (Hailuo AI)</h4>
+        <p>По умолчанию генерирует самый «кинематографичный» результат. До 6 секунд на клип. Естественные движения камеры, плёночное качество. Силён для медленных, созерцательных образов.</p>
+        <span class="price">Бесплатный тариф &middot; От $10/мес</span>
+      </div>
+      <div class="card">
+        <span class="card-label">Самый универсальный</span>
+        <h4>Runway Gen-3/4</h4>
+        <p>Текст и изображение в видео, до 10 секунд. Лучше всего для медленных, атмосферных кадров &mdash; что подходит вашему стилю. Понимает промпты вроде «16mm film grain, French New Wave, desaturated».</p>
+        <span class="price">От $28/мес (Pro) &middot; ~$50-100/мес реально</span>
+      </div>
+      <div class="card">
+        <span class="card-label">Лучшее движение</span>
+        <h4>Kling</h4>
+        <p>Китайский конкурент. Часто лучше передаёт движение человека, чем Runway. До 2 минут (режим Master). Щедрый бесплатный тариф.</p>
+        <span class="price">Щедрый бесплатный тариф &middot; ~$8-10/мес</span>
+      </div>
+      <div class="card">
+        <span class="card-label">Пост-продакшн</span>
+        <h4>DaVinci Resolve</h4>
+        <p>Профессиональная цветокоррекция, монтаж, симуляция зерна. Создание LUT в стиле Nouvelle Vague. Текстура 16мм, виньетирование, засветы. Не ИИ, но незаменим.</p>
+        <span class="price">Бесплатно (профессиональная версия)</span>
+      </div>
+      <div class="card">
+        <span class="card-label">Эмуляция плёнки</span>
+        <h4>FilmConvert Nitrate</h4>
+        <p>Плагин, эмулирующий конкретные плёнки: Kodak Tri-X 400 (Ч/Б), Kodak Vision3 500T (цвет). Добавляет аутентичное зерно и цветовые кривые. Секретное оружие ретро-эстетики.</p>
+        <span class="price">$159 единоразово</span>
+      </div>
+      <div class="card">
+        <span class="card-label">Генерация изображений</span>
+        <h4>Midjourney</h4>
+        <p>Создание концепт-арта, раскадровок и референсных изображений для фильмов. Лучшее художественное качество среди генераторов. Может эмулировать стиль конкретных операторов.</p>
+        <span class="price">От $10/мес</span>
+      </div>
+    </div>
+
+    <h3>Рецепт: ИИ-фильм в стиле Nouvelle Vague</h3>
+    <ol>
+      <li>Раскадровка 20-30 кадров (текстовые описания или эскизы)</li>
+      <li>Генерация каждого кадра через MiniMax или Runway (5-15 попыток на кадр, выбирая лучший)</li>
+      <li>Монтаж в DaVinci Resolve &mdash; jump cut, длинные планы, нелинейная структура</li>
+      <li>Цветокоррекция через FilmConvert (плёнка Kodak) + тонкая настройка в DaVinci</li>
+      <li>Добавить зерно, мерцание, виньетирование, редкие засветы</li>
+      <li>Записать свой закадровый голос (поэзия!), добавить сгенерированную камерную музыку</li>
+      <li>Вставить текстовые карточки между сценами (как у Годара) шрифтом Akzidenz-Grotesk или Futura</li>
+    </ol>
+
+    <div class="honest">
+      <p><strong>Что работает сейчас:</strong> Короткометражки (3-7 мин), собранные из ИИ-клипов. Медитативное, медленное кино с закадровым голосом работает лучше всего &mdash; оно скрывает ограничения ИИ (не нужны диалоги, не нужны сложные движения).</p>
+      <p><strong>Что пока не работает:</strong> Полнометражные фильмы с постоянными персонажами. Диалоговые сцены с синхронизацией губ. Экшн с несколькими людьми. Поддержание единого стиля на протяжении 20+ минут. Каждая генерация «дрейфует».</p>
+      <p><strong>Достойно фестивалей?</strong> Да. Sundance и Berlinale показывали ИИ-контент в программах короткого метра (2024-2025). В Каннах ИИ-работы демонстрировались в параллельных секциях. Фестивали оценивают художественное видение и эмоциональное воздействие &mdash; если ИИ является инструментом конкретного замысла (а не техно-демо), ему есть место. «The Frost» Пола Тринки (2024) &mdash; полностью ИИ-короткометражка &mdash; был показан на множестве фестивалей.</p>
+    </div>
+  </div>
+
+  <!-- TURKISH -->
+  <div class="lang-tr">
+    <h2>Sinema icin Yapay Zeka</h2>
+    <p>Yapay zeka video uretimi alaninda ciddi bir olgunlasma yasandi. Meditatif, atmosferik bir tarzi olan felsefi bir yonetmen icin mevcut araclar sasirtici olcude uygun.</p>
+
+    <h3>Araclar</h3>
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-label">Atmosfer icin en iyisi</span>
+        <h4>MiniMax (Hailuo AI)</h4>
+        <p>Varsayilan olarak en "sinematik" gorunumu uretir. Klip basina 6 saniyeye kadar. Dogal kamera hareketleri, film kalitesi. Yavas, dusunsel gorseller icin guclu.</p>
+        <span class="price">Ucretsiz katman mevcut &middot; $10/ay'dan</span>
+      </div>
+      <div class="card">
+        <span class="card-label">En cok yonlu</span>
+        <h4>Runway Gen-3/4</h4>
+        <p>Metin ve gorsellerden videoya, 10 saniyeye kadar. Yavas, atmosferik cekimler icin en iyi &mdash; tarziniza uygun. "16mm film grain, French New Wave, desaturated" gibi istemleri anlar.</p>
+        <span class="price">$28/ay'dan (Pro) &middot; ~$50-100/ay gercekci</span>
+      </div>
+      <div class="card">
+        <span class="card-label">En iyi hareket</span>
+        <h4>Kling</h4>
+        <p>Cinli rakip. Genellikle Runway'den daha iyi insan hareketi. 2 dakikaya kadar (Master modu). Comert ucretsiz katman.</p>
+        <span class="price">Comert ucretsiz katman &middot; ~$8-10/ay</span>
+      </div>
+      <div class="card">
+        <span class="card-label">Post-produksiyon</span>
+        <h4>DaVinci Resolve</h4>
+        <p>Profesyonel renk duzeltme, kurgu, gren simulasyonu. Nouvelle Vague LUT'lari olusturma. 16mm doku, vinyetleme, isik sizmalari. YZ degil ama vazgecilmez.</p>
+        <span class="price">Ucretsiz (profesyonel surum)</span>
+      </div>
+      <div class="card">
+        <span class="card-label">Film stoku emulasyonu</span>
+        <h4>FilmConvert Nitrate</h4>
+        <p>Belirli film stoklarini emule eden eklenti: Kodak Tri-X 400 (S/B), Kodak Vision3 500T (renkli). Otantik gren ve renk egrileri ekler. Retro estetik icin gizli silah.</p>
+        <span class="price">$159 tek seferlik</span>
+      </div>
+      <div class="card">
+        <span class="card-label">Gorsel uretim</span>
+        <h4>Midjourney</h4>
+        <p>Filmleriniz icin konsept sanat, storyboard ve referans gorselleri olusturun. Tum gorsel uretecler arasinda en iyi sanatsal kalite. Belirli goruntuleyici tarzlarini emule edebilir.</p>
+        <span class="price">$10/ay'dan</span>
+      </div>
+    </div>
+
+    <h3>Tarif: Nouvelle Vague Tarzinda YZ Filmi</h3>
+    <ol>
+      <li>20-30 cekim icin storyboard hazirlayin (metin aciklamalari veya eskizler)</li>
+      <li>Her cekimi MiniMax veya Runway ile uretin (cekim basina 5-15 deneme, en iyisini secerek)</li>
+      <li>DaVinci Resolve'da kurgu yapin &mdash; jump cut, uzun cekimler, dogrusal olmayan yapi</li>
+      <li>FilmConvert (Kodak film stoku) + DaVinci ince ayar ile renk duzeltme</li>
+      <li>Gren, titreme, vinyetleme, ara sira isik sizmasi ekleyin</li>
+      <li>Kendi seslendirmenizi kaydedin (siir!), YZ ile uretilmis oda muzigi ekleyin</li>
+      <li>Sahneler arasina metin kartlari yerlestirin (Godard gibi) Akzidenz-Grotesk veya Futura ile</li>
+    </ol>
+
+    <div class="honest">
+      <p><strong>Simdi ne calisiyor:</strong> YZ kliplerinden derlenmis kisa filmler (3-7 dk). Seslendirmeli meditatif, yavas sinema en iyi sonucu verir &mdash; YZ'nin sinirlamalarini gizler (diyalog gerekmez, karmasik hareket gerekmez).</p>
+      <p><strong>Henuz ne calismiyor:</strong> Tutarli karakterli uzun metraj filmler. Dudak senkronlu diyalog sahneleri. Birden fazla kisili aksiyon. 20+ dakika boyunca tutarli bir tarzi surdurmek. Her uretim "sapma" yapar.</p>
+      <p><strong>Festivallere layik mi?</strong> Evet. Sundance ve Berlinale, kisa film programlarinda YZ icerigini gosterdi (2024-2025). Cannes paralel bolumlerinde YZ calismalari sergiledi. Festivaller sanatsal vizyonu ve duygusal etkiyi degerlendirir &mdash; YZ belirli bir vizyon icin aracsa (teknik demo degil), yeri var. Paul Trinca'nin "The Frost"u (2024) &mdash; tamamen YZ ile uretilmis kisa film &mdash; birden fazla festivalde gosterildi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AI & MUSIC ===================== -->
+<section id="ai-music">
+  <span class="section-num">02</span>
+
+  <!-- ENGLISH -->
+  <div class="lang-en">
+    <h2>AI for Music</h2>
+    <p>As a singer and music producer, AI tools can accelerate your process &mdash; but the soul stays yours.</p>
+
+    <h3>Creation Tools</h3>
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-label">Arrangement Sketches</span>
+        <h4>Suno v4 / Udio</h4>
+        <p>Generate full songs from text + lyrics. Useful as rapid demo/arrangement tool: input your lyrics + style, get a rough arrangement to build from. <em>Not</em> for final production &mdash; the "AI sound" is recognizable.</p>
+        <span class="price">Free tier &middot; Pro from $10/mo</span>
+      </div>
+      <div class="card">
+        <span class="card-label">Cinematic Scores</span>
+        <h4>AIVA</h4>
+        <p>AI composer for instrumental music: classical, cinematic soundtracks, ambient. Outputs MIDI + audio. MIDI can be edited in any DAW. Perfect for film score drafts.</p>
+        <span class="price">Free (limited rights) &middot; Pro $49/mo</span>
+      </div>
+      <div class="card">
+        <span class="card-label">Vocal Processing</span>
+        <h4>iZotope Nectar</h4>
+        <p>AI-assisted vocal processor: analyzes your recording, suggests EQ, compression, de-essing. Compensates for home recording limitations.</p>
+        <span class="price">From $129 one-time</span>
+      </div>
+      <div class="card">
+        <span class="card-label">Free DAW</span>
+        <h4>BandLab / GarageBand</h4>
+        <p>BandLab: browser-based DAW with AI mastering, free. GarageBand: free on Mac. Both sufficient for recording, layering, and basic production.</p>
+        <span class="price">Free</span>
+      </div>
+    </div>
+
+    <h3>Realistic Workflow for a Singer-Poet</h3>
+    <ol>
+      <li>Write your lyrics and melody (by hand / voice)</li>
+      <li>Use Suno/Udio for a quick arrangement sketch</li>
+      <li>Transfer ideas to your DAW (GarageBand, BandLab, or professional)</li>
+      <li>Record your real voice over the arrangement</li>
+      <li>Use iZotope / LALAL.AI for post-processing</li>
+      <li>Result: authentic vocal + AI-assisted arrangement, human-finished</li>
+    </ol>
+
+    <div class="honest">
+      <p>AI music sounds "good enough" for demos, but a trained ear hears the difference. The emotional nuance of a well-placed silence, a breath, a crack in the voice &mdash; AI doesn't understand <em>why</em> those moments break hearts. It imitates patterns, not feeling.</p>
+      <p><strong>Copyright note:</strong> Suno and Udio grant commercial rights on paid plans, but the legal territory remains murky (courts haven't settled key cases as of 2026).</p>
+    </div>
+  </div>
+
+  <!-- RUSSIAN -->
+  <div class="lang-ru">
+    <h2>ИИ для музыки</h2>
+    <p>Как певец и музыкальный продюсер, вы можете ускорить свой процесс с помощью ИИ &mdash; но душа остаётся вашей.</p>
+
+    <h3>Инструменты создания</h3>
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-label">Эскизы аранжировок</span>
+        <h4>Suno v4 / Udio</h4>
+        <p>Генерация полных песен из текста и слов. Полезен как быстрый инструмент демо/аранжировки: введите свой текст + стиль, получите черновую аранжировку для дальнейшей работы. <em>Не</em> для финального продакшна &mdash; «ИИ-звук» узнаваем.</p>
+        <span class="price">Бесплатный тариф &middot; Pro от $10/мес</span>
+      </div>
+      <div class="card">
+        <span class="card-label">Кинематографические партитуры</span>
+        <h4>AIVA</h4>
+        <p>ИИ-композитор для инструментальной музыки: классика, кинематографические саундтреки, эмбиент. Выходной формат: MIDI + аудио. MIDI можно редактировать в любой DAW. Идеален для черновиков киномузыки.</p>
+        <span class="price">Бесплатно (ограниченные права) &middot; Pro $49/мес</span>
+      </div>
+      <div class="card">
+        <span class="card-label">Обработка вокала</span>
+        <h4>iZotope Nectar</h4>
+        <p>ИИ-ассистент обработки вокала: анализирует запись, предлагает эквализацию, компрессию, де-эссинг. Компенсирует ограничения домашней записи.</p>
+        <span class="price">От $129 единоразово</span>
+      </div>
+      <div class="card">
+        <span class="card-label">Бесплатная DAW</span>
+        <h4>BandLab / GarageBand</h4>
+        <p>BandLab: браузерная DAW с ИИ-мастерингом, бесплатно. GarageBand: бесплатно на Mac. Обе достаточны для записи, наложения и базового продакшна.</p>
+        <span class="price">Бесплатно</span>
+      </div>
+    </div>
+
+    <h3>Реалистичный рабочий процесс для певца-поэта</h3>
+    <ol>
+      <li>Написать текст и мелодию (от руки / голосом)</li>
+      <li>Использовать Suno/Udio для быстрого эскиза аранжировки</li>
+      <li>Перенести идеи в свою DAW (GarageBand, BandLab или профессиональную)</li>
+      <li>Записать свой настоящий голос поверх аранжировки</li>
+      <li>Использовать iZotope / LALAL.AI для постобработки</li>
+      <li>Результат: живой вокал + ИИ-аранжировка, финально обработанная человеком</li>
+    </ol>
+
+    <div class="honest">
+      <p>ИИ-музыка звучит «достаточно хорошо» для демо, но тренированное ухо слышит разницу. Эмоциональный нюанс верно размещённой тишины, вздоха, надлома в голосе &mdash; ИИ не понимает, <em>почему</em> эти моменты разбивают сердца. Он имитирует паттерны, а не чувство.</p>
+      <p><strong>Заметка об авторских правах:</strong> Suno и Udio предоставляют коммерческие права на платных планах, но юридическая территория остаётся туманной (суды не урегулировали ключевые дела по состоянию на 2026 год).</p>
+    </div>
+  </div>
+
+  <!-- TURKISH -->
+  <div class="lang-tr">
+    <h2>Muzik icin Yapay Zeka</h2>
+    <p>Bir sarkici ve muzik yapimcisi olarak, YZ araclari sureci hizlandirabilir &mdash; ancak ruh sizin olarak kalir.</p>
+
+    <h3>Yaratim Araclari</h3>
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-label">Aranjman eskizleri</span>
+        <h4>Suno v4 / Udio</h4>
+        <p>Metin + sozlerden tam sarkilar uretin. Hizli demo/aranjman araci olarak faydali: sozlerinizi + tarzinizi girin, uzerinde calisilacak bir aranjman tasagi elde edin. Son produksiyon icin <em>degil</em> &mdash; "YZ sesi" taninabilir.</p>
+        <span class="price">Ucretsiz katman &middot; Pro $10/ay'dan</span>
+      </div>
+      <div class="card">
+        <span class="card-label">Sinematik partisyonlar</span>
+        <h4>AIVA</h4>
+        <p>Enstrumantal muzik icin YZ bestecisi: klasik, sinematik film muzikleri, ambient. MIDI + ses cikisi verir. MIDI herhangi bir DAW'da duzenlenebilir. Film muzigi taslaklari icin mukemmel.</p>
+        <span class="price">Ucretsiz (sinirli haklar) &middot; Pro $49/ay</span>
+      </div>
+      <div class="card">
+        <span class="card-label">Vokal isleme</span>
+        <h4>iZotope Nectar</h4>
+        <p>YZ destekli vokal isleyici: kaydinizi analiz eder, EQ, sikistirma, de-essing onerir. Ev kayit sinirlamalarini telafi eder.</p>
+        <span class="price">$129'dan tek seferlik</span>
+      </div>
+      <div class="card">
+        <span class="card-label">Ucretsiz DAW</span>
+        <h4>BandLab / GarageBand</h4>
+        <p>BandLab: YZ mastering ile tarayici tabanli DAW, ucretsiz. GarageBand: Mac'te ucretsiz. Her ikisi de kayit, katmanlama ve temel produksiyon icin yeterli.</p>
+        <span class="price">Ucretsiz</span>
+      </div>
+    </div>
+
+    <h3>Sarkici-Sair icin Gercekci Is Akisi</h3>
+    <ol>
+      <li>Sozlerinizi ve melodinizi yazin (elle / sesle)</li>
+      <li>Hizli bir aranjman eskizi icin Suno/Udio kullanin</li>
+      <li>Fikirleri DAW'iniza aktarin (GarageBand, BandLab veya profesyonel)</li>
+      <li>Aranjmanin uzerine gercek sesinizi kaydedin</li>
+      <li>Post-produksiyon icin iZotope / LALAL.AI kullanin</li>
+      <li>Sonuc: otantik vokal + YZ destekli aranjman, insan elinden gecmis</li>
+    </ol>
+
+    <div class="honest">
+      <p>YZ muzigi demolar icin "yeterince iyi" duyulur, ama egitimli bir kulak farki duyar. Dogru yere konmus bir sessizligin, bir nefesin, sesteki bir catlagin duygusal inceligi &mdash; YZ bu anlarin <em>neden</em> kalpleri kirdiklarini anlamaz. Kaliplari taklit eder, duyguyu degil.</p>
+      <p><strong>Telif hakki notu:</strong> Suno ve Udio ucretli planlarda ticari haklar taniyor, ancak hukuki alan hala belirsiz (mahkemeler 2026 itibariyla kilit davalari cozume kavusturmadi).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AI & POETRY ===================== -->
+<section id="ai-poetry">
+  <span class="section-num">03</span>
+
+  <!-- ENGLISH -->
+  <div class="lang-en">
+    <h2>AI for Poetry</h2>
+    <p>Let's be direct: AI writes mediocre poetry. LLMs operate on statistical patterns of language, and poetry is the conscious <em>violation</em> of those patterns. But AI can serve the poet in other ways.</p>
+
+    <h3>Where AI Actually Helps</h3>
+    <ul>
+      <li><strong>As a conversation partner:</strong> "What meter is this quatrain in?" / "Which Russian poets used a similar device?" / "Translate this Rilke literally, preserving syntax"</li>
+      <li><strong>Cross-language exploration:</strong> Finding rhymes in another language, checking meter, discussing structure</li>
+      <li><strong>Visual poetry:</strong> Generating backgrounds and visual elements with Midjourney / DALL-E for text-over-image compositions</li>
+      <li><strong>Interactive poetry:</strong> Tools like Twine (free) let you create branching poems. AI (Claude/ChatGPT) can help write the code for interactive installations even if you don't code</li>
+      <li><strong>Expanding medium:</strong> Your poems don't have to live on paper. AI helps you turn them into films, interactive experiences, visual installations</li>
+    </ul>
+
+    <div class="callout">
+      <strong>The poet's advantage:</strong> AI can't replace you. But it can help you move your words into video, into music, into interactive spaces &mdash; making you not just a poet, but a multi-dimensional artist. That's the real opportunity.
+    </div>
+  </div>
+
+  <!-- RUSSIAN -->
+  <div class="lang-ru">
+    <h2>ИИ для поэзии</h2>
+    <p>Скажем прямо: ИИ пишет посредственные стихи. Большие языковые модели работают на статистических паттернах языка, а поэзия &mdash; это сознательное <em>нарушение</em> этих паттернов. Но ИИ может служить поэту иначе.</p>
+
+    <h3>Где ИИ действительно помогает</h3>
+    <ul>
+      <li><strong>Как собеседник:</strong> «Каким размером написан этот катрен?» / «Какие русские поэты использовали подобный приём?» / «Переведи этого Рильке буквально, сохраняя синтаксис»</li>
+      <li><strong>Межъязыковое исследование:</strong> Поиск рифм на другом языке, проверка размера, обсуждение структуры</li>
+      <li><strong>Визуальная поэзия:</strong> Генерация фонов и визуальных элементов через Midjourney / DALL-E для композиций «текст поверх изображения»</li>
+      <li><strong>Интерактивная поэзия:</strong> Такие инструменты, как Twine (бесплатно), позволяют создавать ветвящиеся стихотворения. ИИ (Claude/ChatGPT) поможет написать код для интерактивных инсталляций, даже если вы не программируете</li>
+      <li><strong>Расширение медиума:</strong> Вашим стихам не обязательно жить на бумаге. ИИ помогает превратить их в фильмы, интерактивные опыты, визуальные инсталляции</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Преимущество поэта:</strong> ИИ не может вас заменить. Но он может помочь перенести ваши слова в видео, в музыку, в интерактивные пространства &mdash; делая вас не просто поэтом, а мультимедийным художником. В этом настоящая возможность.
+    </div>
+  </div>
+
+  <!-- TURKISH -->
+  <div class="lang-tr">
+    <h2>Siir icin Yapay Zeka</h2>
+    <p>Dogrudan soylemek gerekirse: YZ vasat siir yazar. Buyuk dil modelleri dilin istatistiksel kaliplari uzerinde calisir ve siir, bu kaliplarin bilineli olarak <em>ihlal edilmesidir</em>. Ancak YZ saire baska yollarla hizmet edebilir.</p>
+
+    <h3>YZ'nin Gercekten Yardimci Oldugu Yerler</h3>
+    <ul>
+      <li><strong>Bir sohbet ortagi olarak:</strong> "Bu dortlugun olcusu nedir?" / "Hangi Rus sairler benzer bir teknik kullandi?" / "Bu Rilke'yi sozdizimini koruyarak cevir"</li>
+      <li><strong>Diller arasi kesif:</strong> Baska bir dilde kafiye bulmak, olcu kontrol etmek, yapi tartismak</li>
+      <li><strong>Gorsel siir:</strong> Midjourney / DALL-E ile metin-uzerine-gorsel kompozisyonlar icin arka planlar ve gorsel ogeler uretmek</li>
+      <li><strong>Interaktif siir:</strong> Twine (ucretsiz) gibi araclar dallanmali siirler olusturmaniza olanak tanir. YZ (Claude/ChatGPT) kod yazmiyorsaniz bile interaktif enstalasyonlar icin kod yazmaniza yardimci olabilir</li>
+      <li><strong>Ortamin genisletilmesi:</strong> Siirlerinizin kagit uzerinde yasamasi gerekmiyor. YZ onlari filmlere, interaktif deneyimlere, gorsel enstalasyonlara donusturmenize yardimci olur</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Sairin avantaji:</strong> YZ sizin yerinizi alamaz. Ama sozcuklerinizi videoya, muzige, interaktif alanlara tasimamza yardim edebilir &mdash; sizi sadece sair degil, cok boyutlu bir sanatci yaparak. Gercek firsat budur.
+    </div>
+  </div>
+</section>
+
+<!-- ===================== INTERLUDE 2 ===================== -->
+<div class="interlude">
+  <blockquote>&ldquo;La photographie, c'est la v&eacute;rit&eacute;. Le cin&eacute;ma, c'est vingt-quatre fois la v&eacute;rit&eacute; par seconde.&rdquo;</blockquote>
+  <div style="margin-top: 0.8rem; font-size: 0.85rem; opacity: 0.6; font-style: italic; max-width: 32ch; margin-left: auto; margin-right: auto;">
+    <span class="l-en">&ldquo;Photography is truth. The cinema is truth twenty-four times per second.&rdquo;</span>
+    <span class="l-ru">&ldquo;Фотография &mdash; это правда. Кино &mdash; это правда двадцать четыре раза в секунду.&rdquo;</span>
+    <span class="l-tr">&ldquo;Fotograf gercektir. Sinema saniyede yirmi dort kez gercektir.&rdquo;</span>
+  </div>
+  <cite>Jean-Luc Godard, Le Petit Soldat</cite>
+</div>
+
+<!-- ===================== MONETIZING FILM ===================== -->
+<section id="money-films">
+  <span class="section-num">04</span>
+
+  <!-- ENGLISH -->
+  <div class="lang-en">
+    <h2>Monetizing Your Films</h2>
+
+    <h3>The Festival Circuit</h3>
+    <p>Festivals are not primarily about prize money. They're about building reputation, finding sales agents, and opening doors to distribution and grants.</p>
+
+    <h4>Best Festivals for Your Niche</h4>
+    <table>
+      <thead>
+        <tr><th>Festival</th><th>Why It Fits</th><th>Entry Fee</th><th>Prize</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>ZEBRA Poetry Film Festival, Berlin</td><td>The only major festival specifically for poetry films. Your direct match.</td><td>Varies</td><td>Up to &euro;7,000</td></tr>
+        <tr><td>Cannes Short Film</td><td>Free submission. Official Selection = instant distribution interest.</td><td>Free</td><td>Palme d'Or prestige</td></tr>
+        <tr><td>Locarno Pardi di domani</td><td>Historically loyal to experimental &amp; philosophical cinema.</td><td>Free</td><td>CHF 10,000</td></tr>
+        <tr><td>Oberhausen</td><td>Oldest short film festival. Ideal for experimental format.</td><td>Low</td><td>&euro;5,000</td></tr>
+        <tr><td>Ann Arbor Film Festival</td><td>Oldest experimental cinema festival in North America.</td><td>$45-65</td><td>Up to $20,000</td></tr>
+        <tr><td>Rotterdam IFFR</td><td>Strong experimental program. Gateway to Hubert Bals Fund grants.</td><td>Low</td><td>Various</td></tr>
+        <tr><td>FIDMarseille</td><td>Documentary &amp; experimental. Highly respected in European circuit.</td><td>Low</td><td>Various</td></tr>
+      </tbody>
+    </table>
+    <p class="mono" style="margin-top:1rem; color: rgba(26,26,24,0.5);">Strategy: submit free to top festivals (Cannes, Venice, Berlin have no fees) + selectively to niche ones. Average artist submits to 30-80 festivals per film.</p>
+
+    <h3>Streaming &amp; Distribution</h3>
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-label">Dream Platform</span>
+        <h4>MUBI</h4>
+        <p>Curated platform, ~15M users. Buys licenses: $500-3,000 for shorts, $5,000-50,000+ for features. Requires festival history. Perfect match for philosophical cinema with retro aesthetics.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">Direct Sales</span>
+        <h4>Vimeo On Demand</h4>
+        <p>Sell directly from your own page. Vimeo takes 10%. Realistic: $500-5,000 first year for a short. You drive the traffic.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">TV Sales</span>
+        <h4>ARTE</h4>
+        <p>Franco-German channel that buys art cinema. Pays $5,000-30,000 for a license. For an artist with French aesthetics &mdash; direct fit.</p>
+      </div>
+    </div>
+
+    <div class="honest">
+      <p><strong>Reality check:</strong> Short films barely generate direct revenue. A successful 15-minute art film typically earns $1,200-16,000 over its entire lifecycle (prizes + TV sales + streaming licenses + VOD). Short films are investments in reputation, not income. The money comes from what they unlock: grants, commissions, gallery representation.</p>
+    </div>
+  </div>
+
+  <!-- RUSSIAN -->
+  <div class="lang-ru">
+    <h2>Монетизация фильмов</h2>
+
+    <h3>Фестивальный круг</h3>
+    <p>Фестивали &mdash; это не столько про призовые деньги. Это про построение репутации, поиск сейлз-агентов и открытие дверей к дистрибуции и грантам.</p>
+
+    <h4>Лучшие фестивали для вашей ниши</h4>
+    <table>
+      <thead>
+        <tr><th>Фестиваль</th><th>Почему подходит</th><th>Вступительный взнос</th><th>Приз</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>ZEBRA Poetry Film Festival, Berlin</td><td>Единственный крупный фестиваль, посвящённый поэтическому кино. Прямое попадание.</td><td>Варьируется</td><td>До &euro;7,000</td></tr>
+        <tr><td>Cannes Short Film</td><td>Бесплатная подача. Официальная программа = мгновенный интерес дистрибьюторов.</td><td>Бесплатно</td><td>Престиж Palme d'Or</td></tr>
+        <tr><td>Locarno Pardi di domani</td><td>Исторически верен экспериментальному и философскому кино.</td><td>Бесплатно</td><td>CHF 10,000</td></tr>
+        <tr><td>Oberhausen</td><td>Старейший фестиваль короткого метра. Идеален для экспериментального формата.</td><td>Низкий</td><td>&euro;5,000</td></tr>
+        <tr><td>Ann Arbor Film Festival</td><td>Старейший фестиваль экспериментального кино в Северной Америке.</td><td>$45-65</td><td>До $20,000</td></tr>
+        <tr><td>Rotterdam IFFR</td><td>Сильная экспериментальная программа. Ворота к грантам Hubert Bals Fund.</td><td>Низкий</td><td>Разные</td></tr>
+        <tr><td>FIDMarseille</td><td>Документальное и экспериментальное кино. Высокоуважаем на европейском кругу.</td><td>Низкий</td><td>Разные</td></tr>
+      </tbody>
+    </table>
+    <p class="mono" style="margin-top:1rem; color: rgba(26,26,24,0.5);">Стратегия: бесплатная подача на топ-фестивали (Cannes, Venice, Berlin без взносов) + выборочно на нишевые. В среднем художник подаёт на 30-80 фестивалей на фильм.</p>
+
+    <h3>Стриминг и дистрибуция</h3>
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-label">Платформа мечты</span>
+        <h4>MUBI</h4>
+        <p>Курируемая платформа, ~15 млн пользователей. Покупает лицензии: $500-3,000 за короткий метр, $5,000-50,000+ за полный. Требуется фестивальная история. Идеальное совпадение для философского кино с ретро-эстетикой.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">Прямые продажи</span>
+        <h4>Vimeo On Demand</h4>
+        <p>Продавайте напрямую со своей страницы. Vimeo берёт 10%. Реально: $500-5,000 за первый год за короткометражку. Трафик привлекаете вы.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">Продажи на ТВ</span>
+        <h4>ARTE</h4>
+        <p>Франко-немецкий канал, покупающий авторское кино. Платит $5,000-30,000 за лицензию. Для художника с французской эстетикой &mdash; прямое попадание.</p>
+      </div>
+    </div>
+
+    <div class="honest">
+      <p><strong>Проверка реальностью:</strong> Короткометражные фильмы почти не генерируют прямой доход. Успешная 15-минутная арт-картина обычно зарабатывает $1,200-16,000 за весь жизненный цикл (призы + продажи на ТВ + стриминговые лицензии + VOD). Короткий метр &mdash; это инвестиция в репутацию, а не в доход. Деньги приходят от того, что он открывает: гранты, заказы, галерейное представительство.</p>
+    </div>
+  </div>
+
+  <!-- TURKISH -->
+  <div class="lang-tr">
+    <h2>Filmlerinizden Gelir Elde Etmek</h2>
+
+    <h3>Festival Cevrimsel</h3>
+    <p>Festivaller oncelikli olarak odul parasi icin degildir. Itibar insa etmek, satis ajanslari bulmak ve dagitim ile hibelere kapi acmak icindir.</p>
+
+    <h4>Nisiniz icin En Iyi Festivaller</h4>
+    <table>
+      <thead>
+        <tr><th>Festival</th><th>Neden Uygun</th><th>Giris Ucreti</th><th>Odul</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>ZEBRA Poetry Film Festival, Berlin</td><td>Siir filmlerine ozel tek buyuk festival. Dogrudan eslesiminiz.</td><td>Degisir</td><td>&euro;7,000'e kadar</td></tr>
+        <tr><td>Cannes Short Film</td><td>Ucretsiz basvuru. Resmi Secme = aninda dagitim ilgisi.</td><td>Ucretsiz</td><td>Palme d'Or prestiji</td></tr>
+        <tr><td>Locarno Pardi di domani</td><td>Tarihsel olarak deneysel ve felsefi sinemaya sadik.</td><td>Ucretsiz</td><td>CHF 10,000</td></tr>
+        <tr><td>Oberhausen</td><td>En eski kisa film festivali. Deneysel format icin ideal.</td><td>Dusuk</td><td>&euro;5,000</td></tr>
+        <tr><td>Ann Arbor Film Festival</td><td>Kuzey Amerika'nin en eski deneysel sinema festivali.</td><td>$45-65</td><td>$20,000'e kadar</td></tr>
+        <tr><td>Rotterdam IFFR</td><td>Guclu deneysel program. Hubert Bals Fund hibelerine gecis kapisi.</td><td>Dusuk</td><td>Cesitli</td></tr>
+        <tr><td>FIDMarseille</td><td>Belgesel ve deneysel. Avrupa cevresinde cok saygin.</td><td>Dusuk</td><td>Cesitli</td></tr>
+      </tbody>
+    </table>
+    <p class="mono" style="margin-top:1rem; color: rgba(26,26,24,0.5);">Strateji: ust festivallere ucretsiz basvurun (Cannes, Venedik, Berlin ucret almaz) + nis olanlara secici olarak. Ortalama sanatci film basina 30-80 festivale basvurur.</p>
+
+    <h3>Streaming ve Dagitim</h3>
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-label">Hayal platformu</span>
+        <h4>MUBI</h4>
+        <p>Kuratoryel platform, ~15M kullanici. Lisans satin alir: kisa filmler icin $500-3,000, uzun metraj icin $5,000-50,000+. Festival gecmisi gerektirir. Retro estetikli felsefi sinema icin mukemmel eslesme.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">Dogrudan satis</span>
+        <h4>Vimeo On Demand</h4>
+        <p>Kendi sayfanizdan dogrudan satin. Vimeo %10 alir. Gercekci: Bir kisa film icin ilk yil $500-5,000. Trafigi siz yonlendirirsiniz.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">TV satislari</span>
+        <h4>ARTE</h4>
+        <p>Sanat sinemasi satin alan Fransiz-Alman kanali. Lisans basina $5,000-30,000 oder. Fransiz estetigi olan bir sanatci icin &mdash; dogrudan uyum.</p>
+      </div>
+    </div>
+
+    <div class="honest">
+      <p><strong>Gerceklik kontrolu:</strong> Kisa filmler neredeyse hic dogrudan gelir uretmez. Basarili bir 15 dakikalik sanat filmi tipik olarak tum yasam dongusu boyunca $1,200-16,000 kazanir (oduller + TV satislari + streaming lisanslari + VOD). Kisa filmler gelire degil, itibara yapilan yatirimlardir. Para onlarin actigi kapidan gelir: hibeler, siparisler, galeri temsilciligi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MONETIZING POETRY ===================== -->
+<section id="money-poetry">
+  <span class="section-num">05</span>
+
+  <!-- ENGLISH -->
+  <div class="lang-en">
+    <h2>Monetizing Poetry</h2>
+
+    <h3>Direct Audience Revenue</h3>
+    <table>
+      <thead>
+        <tr><th>Channel</th><th>Model</th><th>Realistic Income</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Patreon</td><td>Tiers: $3 (early access), $10 (audio recordings), $25 (handwritten copies), $50+ (video calls)</td><td>$100-500/mo starting, top poets $2,000-5,000/mo</td></tr>
+        <tr><td>Substack</td><td>Free + paid ($5-7/mo) newsletter. Poetry Substack is a growing niche.</td><td>50-500 paid subscribers in year one = $250-3,500/mo</td></tr>
+        <tr><td>Ko-fi / Buy Me a Coffee</td><td>One-time donations. Low threshold.</td><td>$50-300/mo</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Publishing</h3>
+    <ul>
+      <li><strong>First Book Prizes:</strong> Yale Younger Poets, National Poetry Series, APR/Honickman. Submit to 10-20 per year ($250-700 in fees). Win = publication through major press + $3,000-5,000.</li>
+      <li><strong>Traditional publishing:</strong> Advance for a first collection: $500-5,000. Royalties: 7-10%. First-run: 1,000-5,000 copies.</li>
+      <li><strong>Hand-made chapbooks:</strong> For an artist with visual sensibility: risograph-printed chapbooks as art objects, 15-30 poems, $20-50 each. Limited runs of 100-500. This is both art and income.</li>
+    </ul>
+
+    <h3>Performance</h3>
+    <ul>
+      <li>Spoken word / readings: $100-500 (emerging), $1,000-5,000 (established)</li>
+      <li>University readings: $500-2,000 per appearance</li>
+      <li>Multi-media performances (poetry + video projection + live music) in galleries: $500-3,000</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Poetry Film is a real genre</strong> &mdash; and it's your exact intersection. ZEBRA Poetry Film Festival (Berlin), Visible Poetry Project (online), Poetry Film Live (UK). Monetized through creation grants (&pound;500-10,000), festival screenings, and gallery installations.
+    </div>
+  </div>
+
+  <!-- RUSSIAN -->
+  <div class="lang-ru">
+    <h2>Монетизация поэзии</h2>
+
+    <h3>Прямой доход от аудитории</h3>
+    <table>
+      <thead>
+        <tr><th>Канал</th><th>Модель</th><th>Реалистичный доход</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Patreon</td><td>Тарифы: $3 (ранний доступ), $10 (аудиозаписи), $25 (рукописные копии), $50+ (видеозвонки)</td><td>$100-500/мес на старте, топ-поэты $2,000-5,000/мес</td></tr>
+        <tr><td>Substack</td><td>Бесплатная + платная ($5-7/мес) рассылка. Поэтический Substack &mdash; растущая ниша.</td><td>50-500 платных подписчиков за первый год = $250-3,500/мес</td></tr>
+        <tr><td>Ko-fi / Buy Me a Coffee</td><td>Разовые донаты. Низкий порог входа.</td><td>$50-300/мес</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Публикации</h3>
+    <ul>
+      <li><strong>Премии за первую книгу:</strong> Yale Younger Poets, National Poetry Series, APR/Honickman. Подавайте на 10-20 в год ($250-700 за взносы). Победа = публикация через крупное издательство + $3,000-5,000.</li>
+      <li><strong>Традиционная публикация:</strong> Аванс за первый сборник: $500-5,000. Роялти: 7-10%. Первый тираж: 1,000-5,000 экземпляров.</li>
+      <li><strong>Рукодельные чапбуки:</strong> Для художника с визуальным чутьём: ризограф-чапбуки как арт-объекты, 15-30 стихотворений, $20-50 за штуку. Лимитированные тиражи 100-500. Это и искусство, и доход.</li>
+    </ul>
+
+    <h3>Выступления</h3>
+    <ul>
+      <li>Spoken word / чтения: $100-500 (начинающие), $1,000-5,000 (утвердившиеся)</li>
+      <li>Университетские чтения: $500-2,000 за выступление</li>
+      <li>Мультимедийные перформансы (поэзия + видеопроекция + живая музыка) в галереях: $500-3,000</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Поэтическое кино &mdash; это реальный жанр</strong>, и это именно ваше пересечение. ZEBRA Poetry Film Festival (Berlin), Visible Poetry Project (онлайн), Poetry Film Live (UK). Монетизируется через гранты на создание (&pound;500-10,000), фестивальные показы и галерейные инсталляции.
+    </div>
+  </div>
+
+  <!-- TURKISH -->
+  <div class="lang-tr">
+    <h2>Siirden Gelir Elde Etmek</h2>
+
+    <h3>Dogrudan Kitle Geliri</h3>
+    <table>
+      <thead>
+        <tr><th>Kanal</th><th>Model</th><th>Gercekci Gelir</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Patreon</td><td>Katmanlar: $3 (erken erisim), $10 (ses kayitlari), $25 (el yazisi kopyalar), $50+ (goruntulu arama)</td><td>Baslangicta $100-500/ay, ust duzey sairler $2,000-5,000/ay</td></tr>
+        <tr><td>Substack</td><td>Ucretsiz + ucretli ($5-7/ay) bulten. Siir Substack buyuyen bir nis.</td><td>Ilk yilda 50-500 ucretli abone = $250-3,500/ay</td></tr>
+        <tr><td>Ko-fi / Buy Me a Coffee</td><td>Tek seferlik bagislar. Dusuk esik.</td><td>$50-300/ay</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Yayincilik</h3>
+    <ul>
+      <li><strong>Ilk Kitap Odulleri:</strong> Yale Younger Poets, National Poetry Series, APR/Honickman. Yilda 10-20'ye basvurun (ucretler $250-700). Kazanma = buyuk yayinevinden yayin + $3,000-5,000.</li>
+      <li><strong>Geleneksel yayincilik:</strong> Ilk koleksiyon icin avans: $500-5,000. Telif haklari: %7-10. Ilk baski: 1,000-5,000 kopya.</li>
+      <li><strong>El yapimi chapbook'lar:</strong> Gorsel duyarliligi olan bir sanatci icin: sanat nesnesi olarak risograf baskili chapbook'lar, 15-30 siir, tanesi $20-50. 100-500 adetlik sinirli baskilar. Hem sanat hem gelir.</li>
+    </ul>
+
+    <h3>Performans</h3>
+    <ul>
+      <li>Spoken word / okumalar: $100-500 (yeni), $1,000-5,000 (yerlesik)</li>
+      <li>Universite okumalari: Gosterim basina $500-2,000</li>
+      <li>Galerilerde coklu-ortam performanslari (siir + video projeksiyon + canli muzik): $500-3,000</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Siir Filmi gercek bir turdir</strong> &mdash; ve tam olarak sizin kesisim noktaniz. ZEBRA Poetry Film Festival (Berlin), Visible Poetry Project (cevrimici), Poetry Film Live (UK). Yaratim hibeleri (&pound;500-10,000), festival gosterimleri ve galeri enstalasyonlari ile gelir elde edilir.
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MONETIZING MUSIC ===================== -->
+<section id="money-music">
+  <span class="section-num">06</span>
+
+  <!-- ENGLISH -->
+  <div class="lang-en">
+    <h2>Monetizing Music</h2>
+
+    <h3>Primary Channels</h3>
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-label">Key Platform</span>
+        <h4>Bandcamp</h4>
+        <p>The essential platform for niche artists. 15% commission on digital, 10% on merch. Fans pay above minimum price (avg +50%). Bandcamp Fridays: 0% commission. Cassette &amp; vinyl releases are trendy and sell.</p>
+        <span class="price">$500-5,000/yr realistic</span>
+      </div>
+      <div class="card">
+        <span class="card-label">Highest Income Potential</span>
+        <h4>Sync Licensing</h4>
+        <p>Placing music in films, ads, series. Libraries: Musicbed, Marmoset, Music Vine. Atmospheric, textural music (ambient, neoclassical) is in demand. $200-10,000 per placement.</p>
+        <span class="price">$500-15,000/yr with 30-50 tracks</span>
+      </div>
+      <div class="card">
+        <span class="card-label">Distribution</span>
+        <h4>DistroKid</h4>
+        <p>$22.99/yr, unlimited uploads, 100% royalties. Reality: Spotify pays ~$0.003-0.005/stream. 10K monthly streams = $30-50/mo. For experimental music, expect 1,000-5,000 streams/mo.</p>
+        <span class="price">$22.99/yr</span>
+      </div>
+    </div>
+
+    <div class="honest">
+      <p>Sync licensing is potentially the best passive income channel for an atmospheric musician. Place your catalog in 2-3 sync libraries, then it works for you. The retro/cinematic/philosophical aesthetic is actually an advantage here &mdash; it's what music supervisors look for in art-house films and premium brands.</p>
+    </div>
+  </div>
+
+  <!-- RUSSIAN -->
+  <div class="lang-ru">
+    <h2>Монетизация музыки</h2>
+
+    <h3>Основные каналы</h3>
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-label">Ключевая платформа</span>
+        <h4>Bandcamp</h4>
+        <p>Незаменимая платформа для нишевых артистов. 15% комиссии за цифру, 10% за мерч. Фанаты платят выше минимальной цены (в среднем +50%). Bandcamp Fridays: 0% комиссии. Кассеты и виниловые релизы в тренде и продаются.</p>
+        <span class="price">$500-5,000/год реально</span>
+      </div>
+      <div class="card">
+        <span class="card-label">Наибольший потенциал дохода</span>
+        <h4>Синк-лицензирование</h4>
+        <p>Размещение музыки в фильмах, рекламе, сериалах. Библиотеки: Musicbed, Marmoset, Music Vine. Атмосферная, текстурная музыка (эмбиент, неоклассика) востребована. $200-10,000 за размещение.</p>
+        <span class="price">$500-15,000/год с 30-50 треками</span>
+      </div>
+      <div class="card">
+        <span class="card-label">Дистрибуция</span>
+        <h4>DistroKid</h4>
+        <p>$22.99/год, неограниченные загрузки, 100% роялти. Реальность: Spotify платит ~$0.003-0.005/стрим. 10K стримов в месяц = $30-50/мес. Для экспериментальной музыки ожидайте 1,000-5,000 стримов/мес.</p>
+        <span class="price">$22.99/год</span>
+      </div>
+    </div>
+
+    <div class="honest">
+      <p>Синк-лицензирование &mdash; потенциально лучший канал пассивного дохода для атмосферного музыканта. Разместите свой каталог в 2-3 синк-библиотеках, и он работает на вас. Ретро/кинематографическая/философская эстетика &mdash; это на самом деле преимущество: именно это ищут музыкальные супервайзеры для арт-хауса и премиальных брендов.</p>
+    </div>
+  </div>
+
+  <!-- TURKISH -->
+  <div class="lang-tr">
+    <h2>Muzikten Gelir Elde Etmek</h2>
+
+    <h3>Birincil Kanallar</h3>
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-label">Anahtar platform</span>
+        <h4>Bandcamp</h4>
+        <p>Nis sanatcilar icin vazgecilmez platform. Dijitalde %15, merch'te %10 komisyon. Hayranlar minimum fiyatin uzerinde oder (ort. +%50). Bandcamp Cumalari: %0 komisyon. Kaset ve vinil cikislari trend ve satilir.</p>
+        <span class="price">$500-5,000/yil gercekci</span>
+      </div>
+      <div class="card">
+        <span class="card-label">En yuksek gelir potansiyeli</span>
+        <h4>Senkronizasyon Lisanslama</h4>
+        <p>Muzigi filmlere, reklamlara, dizilere yerlestirme. Kutuphaneler: Musicbed, Marmoset, Music Vine. Atmosferik, dokusal muzik (ambient, neoklasik) talep gorur. Yerlestirme basina $200-10,000.</p>
+        <span class="price">30-50 parcayla $500-15,000/yil</span>
+      </div>
+      <div class="card">
+        <span class="card-label">Dagitim</span>
+        <h4>DistroKid</h4>
+        <p>$22.99/yil, sinirsiz yukleme, %100 telif hakki. Gerceklik: Spotify ~$0.003-0.005/dinleme oder. Aylik 10K dinleme = $30-50/ay. Deneysel muzik icin aylik 1,000-5,000 dinleme bekleyin.</p>
+        <span class="price">$22.99/yil</span>
+      </div>
+    </div>
+
+    <div class="honest">
+      <p>Senkronizasyon lisanslama, atmosferik bir muzisyen icin potansiyel olarak en iyi pasif gelir kanalidir. Katalogunuzu 2-3 senk kutuphanesine yerlestirin, sonra sizin icin calisir. Retro/sinematik/felsefi estetik burada aslinda bir avantajdir &mdash; muzik sorumlularinin sanat filmleri ve premium markalar icin aradigi sey tam da budur.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== INTERLUDE 3 ===================== -->
+<div class="interlude">
+  <blockquote>&ldquo;I don't think you can have a deep relationship with cinema if you don't have a deep relationship with life.&rdquo;</blockquote>
+  <div style="margin-top: 0.8rem; font-size: 0.85rem; opacity: 0.6; font-style: italic; max-width: 36ch; margin-left: auto; margin-right: auto;">
+    <span class="l-en" style="display:none"></span>
+    <span class="l-ru">&ldquo;Не думаю, что у вас может быть глубокая связь с кино, если у вас нет глубокой связи с жизнью.&rdquo;</span>
+    <span class="l-tr">&ldquo;Hayatla derin bir iliskiniz yoksa sinemayla derin bir iliskiniz olabilecegini sanmiyorum.&rdquo;</span>
+  </div>
+  <cite>Apichatpong Weerasethakul</cite>
+</div>
+
+<!-- ===================== GRANTS ===================== -->
+<section id="grants">
+  <span class="section-num">07</span>
+
+  <!-- ENGLISH -->
+  <div class="lang-en">
+    <h2>Grants &amp; Funding</h2>
+    <p>Grants are unpredictable individually but reliable as a system. Submit to 15-25 per year: at a 5-15% success rate, that's 1-3 wins annually.</p>
+
+    <h3>For Film</h3>
+    <table>
+      <thead>
+        <tr><th>Fund</th><th>Amount</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Hubert Bals Fund (Rotterdam)</td><td>&euro;30-50K</td><td>Development &amp; production. For bold projects.</td></tr>
+        <tr><td>CNC (France)</td><td>&euro;10-150K</td><td>For residents / co-productions. Art cinema heartland.</td></tr>
+        <tr><td>World Cinema Fund (Berlinale)</td><td>Up to &euro;80K</td><td>Production funding.</td></tr>
+        <tr><td>BFI Network (UK)</td><td>&pound;10-50K</td><td>Short film funding. One of the most accessible.</td></tr>
+        <tr><td>Sundance Feature Film Program</td><td>$10-75K</td><td>Various stages of development.</td></tr>
+        <tr><td>Jerome Foundation (US)</td><td>$10-30K</td><td>Specifically for emerging artists.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>For Poetry &amp; Writing</h3>
+    <table>
+      <thead>
+        <tr><th>Grant</th><th>Amount</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>NEA Creative Writing Fellowships</td><td>$25,000</td></tr>
+        <tr><td>Whiting Award</td><td>$50,000</td></tr>
+        <tr><td>Guggenheim Fellowship</td><td>$40-50,000</td></tr>
+        <tr><td>T.S. Eliot Prize (UK)</td><td>&pound;25,000</td></tr>
+        <tr><td>Griffin Poetry Prize (Canada)</td><td>C$65,000</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Multi-Disciplinary (Best Fit)</h3>
+    <table>
+      <thead>
+        <tr><th>Fund</th><th>Amount</th><th>Why</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Creative Capital (US)</td><td>$50,000 + mentorship</td><td>Specifically for cross-medium projects</td></tr>
+        <tr><td>DAAD Artists-in-Berlin</td><td>~&euro;25K + housing for a year</td><td>All arts, international</td></tr>
+        <tr><td>Akademie Schloss Solitude</td><td>Residency + stipend</td><td>Stuttgart, all arts</td></tr>
+        <tr><td>Villa Medici (Rome)</td><td>Residency + stipend</td><td>French Academy, very prestigious</td></tr>
+        <tr><td>MacDowell / Yaddo</td><td>Free residency 2-8 weeks</td><td>All genres, US-based</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Artist Residencies</h3>
+    <p>Residencies provide time, space, and often a stipend. For a multi-disciplinary artist, they're both creative fuel and practical support. Key programs: Civitella Ranieri (Italy), Rauschenberg Foundation, Banff Centre (Canada), IRCAM (Paris, for sound/music), ZKM (Karlsruhe, for media art), Ars Electronica (Linz, for tech+art).</p>
+  </div>
+
+  <!-- RUSSIAN -->
+  <div class="lang-ru">
+    <h2>Гранты и финансирование</h2>
+    <p>Гранты непредсказуемы по одному, но надёжны как система. Подавайтесь на 15-25 в год: при вероятности успеха 5-15% это 1-3 победы ежегодно.</p>
+
+    <h3>Для кино</h3>
+    <table>
+      <thead>
+        <tr><th>Фонд</th><th>Сумма</th><th>Примечания</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Hubert Bals Fund (Rotterdam)</td><td>&euro;30-50K</td><td>Разработка и производство. Для дерзких проектов.</td></tr>
+        <tr><td>CNC (Франция)</td><td>&euro;10-150K</td><td>Для резидентов / копродукций. Сердце авторского кино.</td></tr>
+        <tr><td>World Cinema Fund (Berlinale)</td><td>До &euro;80K</td><td>Производственное финансирование.</td></tr>
+        <tr><td>BFI Network (UK)</td><td>&pound;10-50K</td><td>Финансирование короткого метра. Один из самых доступных.</td></tr>
+        <tr><td>Sundance Feature Film Program</td><td>$10-75K</td><td>Различные стадии разработки.</td></tr>
+        <tr><td>Jerome Foundation (US)</td><td>$10-30K</td><td>Специально для начинающих художников.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Для поэзии и литературы</h3>
+    <table>
+      <thead>
+        <tr><th>Грант</th><th>Сумма</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>NEA Creative Writing Fellowships</td><td>$25,000</td></tr>
+        <tr><td>Whiting Award</td><td>$50,000</td></tr>
+        <tr><td>Guggenheim Fellowship</td><td>$40-50,000</td></tr>
+        <tr><td>T.S. Eliot Prize (UK)</td><td>&pound;25,000</td></tr>
+        <tr><td>Griffin Poetry Prize (Канада)</td><td>C$65,000</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Мультидисциплинарные (лучшее совпадение)</h3>
+    <table>
+      <thead>
+        <tr><th>Фонд</th><th>Сумма</th><th>Почему</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Creative Capital (US)</td><td>$50,000 + менторство</td><td>Специально для кросс-медийных проектов</td></tr>
+        <tr><td>DAAD Artists-in-Berlin</td><td>~&euro;25K + жильё на год</td><td>Все виды искусства, международный</td></tr>
+        <tr><td>Akademie Schloss Solitude</td><td>Резиденция + стипендия</td><td>Штутгарт, все виды искусства</td></tr>
+        <tr><td>Villa Medici (Рим)</td><td>Резиденция + стипендия</td><td>Французская академия, очень престижная</td></tr>
+        <tr><td>MacDowell / Yaddo</td><td>Бесплатная резиденция 2-8 недель</td><td>Все жанры, базируется в США</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Художественные резиденции</h3>
+    <p>Резиденции дают время, пространство и часто стипендию. Для мультидисциплинарного художника они &mdash; и творческое топливо, и практическая поддержка. Ключевые программы: Civitella Ranieri (Италия), Rauschenberg Foundation, Banff Centre (Канада), IRCAM (Париж, звук/музыка), ZKM (Карлсруэ, медиа-арт), Ars Electronica (Линц, технологии+искусство).</p>
+  </div>
+
+  <!-- TURKISH -->
+  <div class="lang-tr">
+    <h2>Hibeler ve Fonlama</h2>
+    <p>Hibeler tek tek tahmin edilemez ama bir sistem olarak guvenilirdir. Yilda 15-25'e basvurun: %5-15 basari oraninda bu yillik 1-3 kazanimdir.</p>
+
+    <h3>Film icin</h3>
+    <table>
+      <thead>
+        <tr><th>Fon</th><th>Miktar</th><th>Notlar</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Hubert Bals Fund (Rotterdam)</td><td>&euro;30-50K</td><td>Gelistirme ve produksiyon. Cesur projeler icin.</td></tr>
+        <tr><td>CNC (Fransa)</td><td>&euro;10-150K</td><td>Yerlesikler / ortak yapimlar icin. Sanat sinemasinun kalbi.</td></tr>
+        <tr><td>World Cinema Fund (Berlinale)</td><td>&euro;80K'ya kadar</td><td>Produksiyon finansmani.</td></tr>
+        <tr><td>BFI Network (UK)</td><td>&pound;10-50K</td><td>Kisa film finansmani. En erisilebilirlerden biri.</td></tr>
+        <tr><td>Sundance Feature Film Program</td><td>$10-75K</td><td>Cesitli gelistirme asamalari.</td></tr>
+        <tr><td>Jerome Foundation (US)</td><td>$10-30K</td><td>Ozellikle yeni ortaya cikan sanatcilar icin.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Siir ve Yazarlk icin</h3>
+    <table>
+      <thead>
+        <tr><th>Hibe</th><th>Miktar</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>NEA Creative Writing Fellowships</td><td>$25,000</td></tr>
+        <tr><td>Whiting Award</td><td>$50,000</td></tr>
+        <tr><td>Guggenheim Fellowship</td><td>$40-50,000</td></tr>
+        <tr><td>T.S. Eliot Prize (UK)</td><td>&pound;25,000</td></tr>
+        <tr><td>Griffin Poetry Prize (Kanada)</td><td>C$65,000</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Cok Disiplinli (En Iyi Uyum)</h3>
+    <table>
+      <thead>
+        <tr><th>Fon</th><th>Miktar</th><th>Neden</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Creative Capital (US)</td><td>$50,000 + mentorluk</td><td>Ozellikle capraz ortam projeleri icin</td></tr>
+        <tr><td>DAAD Artists-in-Berlin</td><td>~&euro;25K + bir yil konut</td><td>Tum sanatlar, uluslararasi</td></tr>
+        <tr><td>Akademie Schloss Solitude</td><td>Rezidans + burs</td><td>Stuttgart, tum sanatlar</td></tr>
+        <tr><td>Villa Medici (Roma)</td><td>Rezidans + burs</td><td>Fransiz Akademisi, cok prestijli</td></tr>
+        <tr><td>MacDowell / Yaddo</td><td>Ucretsiz 2-8 hafta rezidans</td><td>Tum turler, ABD merkezli</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Sanatci Rezidanslari</h3>
+    <p>Rezidanslar zaman, mekan ve genellikle burs saglar. Cok disiplinli bir sanatci icin hem yaratici yakit hem de pratik destektir. Onemli programlar: Civitella Ranieri (Italya), Rauschenberg Foundation, Banff Centre (Kanada), IRCAM (Paris, ses/muzik), ZKM (Karlsruhe, medya sanati), Ars Electronica (Linz, teknoloji+sanat).</p>
+  </div>
+</section>
+
+<!-- ===================== AUDIENCE ===================== -->
+<section id="audience">
+  <span class="section-num">08</span>
+
+  <!-- ENGLISH -->
+  <div class="lang-en">
+    <h2>Building an Audience</h2>
+    <p>For a philosophical artist, audience-building is slow but compounding. The right 1,000 people matter more than 100,000 casual followers.</p>
+
+    <h3>Platform Priority</h3>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Platform</th><th>Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Instagram</td><td>Primary showcase. Curated grid (every post = visual work). Reels for reach. Stories for process.</td></tr>
+        <tr><td>2</td><td>Vimeo</td><td>Professional portfolio. Staff Picks = millions of views. Essential for credibility.</td></tr>
+        <tr><td>3</td><td>Substack / Patreon</td><td>Direct relationship + monetization. Weekly letters with poetry, cinema thoughts, process.</td></tr>
+        <tr><td>4</td><td>Letterboxd</td><td>Cinephile community (10M+ users). Build film-world reputation.</td></tr>
+        <tr><td>5</td><td>YouTube</td><td>Not your films (those have festival value). Instead: essays, process, analysis. Long-term SEO.</td></tr>
+        <tr><td>6</td><td>TikTok</td><td>Experimental. #PoetryTok and #FilmTok are alive. High virality potential but unpredictable.</td></tr>
+        <tr><td>7</td><td>Bandcamp</td><td>Music releases, physical editions (cassettes, vinyl).</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Key principle:</strong> Don't put your actual films on YouTube before they've had their festival run (it devalues the premiere). Instead, create adjacent content &mdash; process videos, philosophical essays about cinema, behind-the-scenes. The films themselves premiere at festivals, then go to MUBI / Vimeo OTT.
+    </div>
+  </div>
+
+  <!-- RUSSIAN -->
+  <div class="lang-ru">
+    <h2>Построение аудитории</h2>
+    <p>Для философского художника построение аудитории &mdash; процесс медленный, но с кумулятивным эффектом. Правильные 1,000 человек важнее 100,000 случайных подписчиков.</p>
+
+    <h3>Приоритет платформ</h3>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Платформа</th><th>Назначение</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Instagram</td><td>Главная витрина. Курируемая сетка (каждый пост = визуальная работа). Reels для охвата. Stories для процесса.</td></tr>
+        <tr><td>2</td><td>Vimeo</td><td>Профессиональное портфолио. Staff Picks = миллионы просмотров. Необходим для репутации.</td></tr>
+        <tr><td>3</td><td>Substack / Patreon</td><td>Прямые отношения + монетизация. Еженедельные письма с поэзией, мыслями о кино, процессом.</td></tr>
+        <tr><td>4</td><td>Letterboxd</td><td>Синефильское сообщество (10M+ пользователей). Построение репутации в мире кино.</td></tr>
+        <tr><td>5</td><td>YouTube</td><td>Не ваши фильмы (у них фестивальная ценность). Вместо этого: эссе, процесс, анализ. Долгосрочное SEO.</td></tr>
+        <tr><td>6</td><td>TikTok</td><td>Экспериментально. #PoetryTok и #FilmTok живы. Высокий виральный потенциал, но непредсказуемо.</td></tr>
+        <tr><td>7</td><td>Bandcamp</td><td>Музыкальные релизы, физические издания (кассеты, винил).</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Ключевой принцип:</strong> Не выкладывайте свои фильмы на YouTube до того, как они прошли фестивальный круг (это обесценивает премьеру). Вместо этого создавайте смежный контент &mdash; процесс, философские эссе о кино, бэкстейдж. Сами фильмы премьерятся на фестивалях, затем идут на MUBI / Vimeo OTT.
+    </div>
+  </div>
+
+  <!-- TURKISH -->
+  <div class="lang-tr">
+    <h2>Kitle Olusturma</h2>
+    <p>Felsefi bir sanatci icin kitle olusturma yavas ama birikimli bir surectir. Dogru 1,000 kisi, 100,000 rastgele takipciden daha onemlidir.</p>
+
+    <h3>Platform Onceligi</h3>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Platform</th><th>Amac</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Instagram</td><td>Birincil vitrin. Kuratoryel grid (her paylasim = gorsel calisma). Erisim icin Reels. Surec icin Stories.</td></tr>
+        <tr><td>2</td><td>Vimeo</td><td>Profesyonel portfolyo. Staff Picks = milyonlarca goruntuleme. Guvenirlik icin vazgecilmez.</td></tr>
+        <tr><td>3</td><td>Substack / Patreon</td><td>Dogrudan iliski + gelir. Siir, sinema dusunceleri, surec iceren haftalik mektuplar.</td></tr>
+        <tr><td>4</td><td>Letterboxd</td><td>Sinefil toplulugu (10M+ kullanici). Film dunyasinda itibar olusturma.</td></tr>
+        <tr><td>5</td><td>YouTube</td><td>Filmleriniz degil (onlarin festival degeri var). Bunun yerine: denemeler, surec, analiz. Uzun vadeli SEO.</td></tr>
+        <tr><td>6</td><td>TikTok</td><td>Deneysel. #PoetryTok ve #FilmTok canli. Yuksek virallik potansiyeli ama tahmin edilemez.</td></tr>
+        <tr><td>7</td><td>Bandcamp</td><td>Muzik cikislari, fiziksel edisyonlar (kaset, vinil).</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Temel ilke:</strong> Gercek filmlerinizi festival turlarindan once YouTube'a koymayin (premiyerin degerini dusurur). Bunun yerine yan icerik olusturun &mdash; surec videolari, sinema uzerine felsefi denemeler, kamera arkasi. Filmlerin kendileri festivallerde premyer yapar, sonra MUBI / Vimeo OTT'ye gider.
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ROLE MODELS ===================== -->
+<section id="models">
+  <span class="section-num">09</span>
+
+  <!-- ENGLISH -->
+  <div class="lang-en">
+    <h2>Artists Who've Done It</h2>
+    <p>Real people who sustain themselves making philosophical, multi-disciplinary art. Not billionaires. Working artists.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-label">Cinema + Gallery</span>
+        <h4>Apichatpong Weerasethakul</h4>
+        <p>Thai filmmaker. Palme d'Or winner. Finances films through European grants + Asian co-productions. Shows video installations in Tate Modern, documenta, Sharjah Biennial. Gallery sales = significant income. The most proven model for this niche.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">AI + Live Art</span>
+        <h4>Holly Herndon</h4>
+        <p>Electronic musician. Created an AI model of her own voice ("Holly+"), invites others to "sing as her." The AI is the art, not the shortcut. Primavera Sound, 4AD Records. Blurs every boundary.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">Video + Poetry</span>
+        <h4>Laure Prouvost</h4>
+        <p>Turner Prize winner. Video art + installations + poetic text. Shows at Venice Biennale, Palais de Tokyo. Proof that video-poetry has a home in the highest art institutions.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">Doc + Art + Social</span>
+        <h4>Khalik Allah</h4>
+        <p>Documentarian / photographer / poet. Sundance grants, Criterion Channel, NYU teaching. 130K+ Instagram. Shows that film + photography + social media + teaching = a viable life.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">Music + Film Crossover</span>
+        <h4>Kahlil Joseph</h4>
+        <p>Made music videos for Beyonc&eacute; and Kendrick Lamar, then shows video art at MOCA and New Museum. Bridges commercial music and gallery world simultaneously.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">AI Art Pioneer</span>
+        <h4>Refik Anadol</h4>
+        <p>AI-powered installations in MoMA, Serpentine, Art Basel. "Unsupervised" was one of MoMA's most visited installations ever. Proof that AI art belongs in museums.</p>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-label">Computational Poetry</span>
+        <h4>Allison Parrish</h4>
+        <p>Poet and programmer at NYU. Uses neural networks not to write poems, but to create "phonetic landscapes" &mdash; spaces of sound that text traverses. AI as poetic medium, not replacement.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">AI Filmmaking</span>
+        <h4>Paul Trinca</h4>
+        <p>Director. "The Frost" (2024), fully AI-generated short film, screened at multiple festivals. Uses AI as "a camera for the impossible" &mdash; scenes that can't be physically filmed.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RUSSIAN -->
+  <div class="lang-ru">
+    <h2>Художники, которым удалось</h2>
+    <p>Реальные люди, которые живут, создавая философское, мультидисциплинарное искусство. Не миллиардеры. Работающие художники.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-label">Кино + Галерея</span>
+        <h4>Apichatpong Weerasethakul</h4>
+        <p>Тайский режиссёр. Лауреат Palme d'Or. Финансирует фильмы через европейские гранты + азиатские копродукции. Показывает видеоинсталляции в Tate Modern, documenta, Sharjah Biennial. Галерейные продажи = значимый доход. Самая проверенная модель для этой ниши.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">ИИ + Живое искусство</span>
+        <h4>Holly Herndon</h4>
+        <p>Электронная музыкантка. Создала ИИ-модель собственного голоса («Holly+»), приглашает других «петь как она». ИИ &mdash; это искусство, а не упрощение. Primavera Sound, 4AD Records. Размывает все границы.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">Видео + Поэзия</span>
+        <h4>Laure Prouvost</h4>
+        <p>Лауреатка Turner Prize. Видеоарт + инсталляции + поэтический текст. Выставляется на Venice Biennale, Palais de Tokyo. Доказательство того, что видеопоэзия имеет место в высших институциях искусства.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">Документалистика + Арт + Соцсети</span>
+        <h4>Khalik Allah</h4>
+        <p>Документалист / фотограф / поэт. Гранты Sundance, Criterion Channel, преподавание в NYU. 130K+ в Instagram. Показывает, что кино + фото + соцсети + преподавание = жизнеспособная жизнь.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">Музыка + Кино</span>
+        <h4>Kahlil Joseph</h4>
+        <p>Снимал клипы для Beyonc&eacute; и Kendrick Lamar, затем показывает видеоарт в MOCA и New Museum. Одновременно существует в коммерческой музыке и галерейном мире.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">Пионер ИИ-арта</span>
+        <h4>Refik Anadol</h4>
+        <p>ИИ-инсталляции в MoMA, Serpentine, Art Basel. «Unsupervised» стала одной из самых посещаемых инсталляций MoMA в истории. Доказательство того, что ИИ-искусство принадлежит музеям.</p>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-label">Вычислительная поэзия</span>
+        <h4>Allison Parrish</h4>
+        <p>Поэтесса и программист в NYU. Использует нейронные сети не для написания стихов, а для создания «фонетических ландшафтов» &mdash; пространств звука, сквозь которые движется текст. ИИ как поэтический медиум, а не замена.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">ИИ-кинематограф</span>
+        <h4>Paul Trinca</h4>
+        <p>Режиссёр. «The Frost» (2024), полностью ИИ-сгенерированная короткометражка, показана на множестве фестивалей. Использует ИИ как «камеру для невозможного» &mdash; сцены, которые невозможно снять физически.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TURKISH -->
+  <div class="lang-tr">
+    <h2>Basarili Sanatcilar</h2>
+    <p>Felsefi, cok disiplinli sanat yaparak gecimini saglayan gercek insanlar. Milyarderler degil. Calisan sanatcilar.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-label">Sinema + Galeri</span>
+        <h4>Apichatpong Weerasethakul</h4>
+        <p>Taylandli yonetmen. Palme d'Or sahibi. Filmleri Avrupa hibeleri + Asya ortak yapimlari ile finanse eder. Tate Modern, documenta, Sharjah Bienali'nde video enstalasyonlar sergiler. Galeri satislari = onemli gelir. Bu nis icin en kanitlanmis model.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">YZ + Canli Sanat</span>
+        <h4>Holly Herndon</h4>
+        <p>Elektronik muzisyen. Kendi sesinin YZ modelini ("Holly+") yaratti, baskalrini "onun gibi sarkci soylemaya" davet ediyor. YZ sanatin kendisi, kisayol degil. Primavera Sound, 4AD Records. Her siniri bulaniklastirir.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">Video + Siir</span>
+        <h4>Laure Prouvost</h4>
+        <p>Turner Odulu sahibi. Video sanat + enstalasyonlar + siirsel metin. Venice Bienali, Palais de Tokyo'da sergiler. Video-siirin en ust sanat kurumlarinda yeri oldugununn kaniti.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">Belgesel + Sanat + Sosyal</span>
+        <h4>Khalik Allah</h4>
+        <p>Belgeselci / fotografci / sair. Sundance hibeleri, Criterion Channel, NYU'da ogretim. Instagram'da 130K+. Film + fotograf + sosyal medya + ogretmenligin yasanabilir bir hayat oldugunu gosterir.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">Muzik + Film kesisimi</span>
+        <h4>Kahlil Joseph</h4>
+        <p>Beyonc&eacute; ve Kendrick Lamar icin muzik videolari yapti, ardindan MOCA ve New Museum'da video sanat sergiliyor. Ticari muzik ve galeri dunyasini es zamanli olarak koprulyor.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">YZ Sanat Oncusu</span>
+        <h4>Refik Anadol</h4>
+        <p>MoMA, Serpentine, Art Basel'de YZ destekli enstalasyonlar. "Unsupervised" MoMA'nin en cok ziyaret edilen enstalasyonlarindan biri oldu. YZ sanatinin muzelere ait oldugunun kaniti.</p>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-label">Hesaplamali Siir</span>
+        <h4>Allison Parrish</h4>
+        <p>NYU'da sair ve programci. Sinir aglarini siir yazmak icin degil, "fonetik peyzajlar" &mdash; metnin icinden gectigi ses mekanlari &mdash; olusturmak icin kullanir. Ikame degil, siirsel ortam olarak YZ.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">YZ Film Yapimi</span>
+        <h4>Paul Trinca</h4>
+        <p>Yonetmen. "The Frost" (2024), tamamen YZ ile uretilmis kisa film, birden fazla festivalde gosterildi. YZ'yi "imkansiz icin kamera" olarak kullanir &mdash; fiziksel olarak cekilemeyen sahneler.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ROADMAP ===================== -->
+<section id="roadmap">
+  <span class="section-num">10</span>
+
+  <!-- ENGLISH -->
+  <div class="lang-en">
+    <h2>Your Roadmap</h2>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-period">Months 1&ndash;3 &middot; Foundation</div>
+        <ul>
+          <li>Launch Substack or Patreon for your poetry (start building direct audience)</li>
+          <li>Set up Bandcamp for music releases</li>
+          <li>Curate Instagram as your visual portfolio</li>
+          <li>Place your music catalog in 2-3 sync libraries (Musicbed, Marmoset)</li>
+          <li>Submit to your first 5-10 grants and residencies</li>
+          <li>Experiment with AI video tools (Runway, MiniMax) &mdash; learn what works for your style</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-period">Months 3&ndash;12 &middot; First Works</div>
+        <ul>
+          <li>Create 1-2 short films (poetry films) with minimal budget, mixing AI-generated footage with real footage</li>
+          <li>Submit to ZEBRA, Oberhausen, Ann Arbor + top-tier festivals (Cannes shorts, Berlin shorts)</li>
+          <li>Launch YouTube for essays / behind-the-scenes (not the films themselves)</li>
+          <li>Self-publish a hand-made chapbook (limited edition, art object)</li>
+          <li>Submit to first book prize competitions (10-20 per year)</li>
+          <li>Apply for DistroKid &mdash; get music on all streaming platforms</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-period">Year 1&ndash;3 &middot; Building Presence</div>
+        <ul>
+          <li>Enter the gallery world through project spaces and group exhibitions (video installations)</li>
+          <li>Develop multi-media performances (live music + video projection + poetry readings)</li>
+          <li>Teach workshops: poetic cinema, philosophical filmmaking, multi-media art</li>
+          <li>Build toward brand collaborations (luxury brands commission art films)</li>
+          <li>Seek a sales agent for film distribution (after festival track record)</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-period">Year 3&ndash;7 &middot; Sustaining</div>
+        <ul>
+          <li>Gallery representation for video art (editions sold at $1,000-30,000)</li>
+          <li>Feature film through co-production funds (Hubert Bals, CNC, Eurimages)</li>
+          <li>University position if desired (most stable income, 50-70% of many art filmmakers' revenue)</li>
+          <li>Full poetry collection through established press</li>
+          <li>MUBI / Criterion Channel distribution</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Realistic Financial Model (First 3-5 Years)</h3>
+    <table>
+      <thead>
+        <tr><th>Revenue Source</th><th>Annual Range</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Teaching / workshops</td><td>$5,000 &ndash; 20,000</td></tr>
+        <tr><td>Grants (1-2 per year)</td><td>$5,000 &ndash; 25,000</td></tr>
+        <tr><td>Patreon / Substack</td><td>$1,200 &ndash; 6,000</td></tr>
+        <tr><td>Sync licensing (music)</td><td>$500 &ndash; 5,000</td></tr>
+        <tr><td>Festival prizes + screening fees</td><td>$0 &ndash; 10,000</td></tr>
+        <tr><td>Bandcamp + streaming</td><td>$500 &ndash; 3,000</td></tr>
+        <tr><td>Performances / readings</td><td>$1,000 &ndash; 5,000</td></tr>
+        <tr><td>Book sales (chapbooks + poetry)</td><td>$500 &ndash; 2,000</td></tr>
+        <tr><td>Video art editions (if gallery)</td><td>$0 &ndash; 10,000</td></tr>
+        <tr><td>Brand collaborations</td><td>$0 &ndash; 15,000</td></tr>
+        <tr style="border-top: 2px solid var(--ink)"><td><strong>Total</strong></td><td><strong>$13,700 &ndash; 101,000</strong></td></tr>
+      </tbody>
+    </table>
+    <p style="font-style: italic; color: rgba(26,26,24,0.6);">Median realistic scenario: $25,000&ndash;40,000/year in early years, growing to $50,000&ndash;80,000 with sustained practice and festival success.</p>
+
+    <h3>Starter Budget for AI Tools</h3>
+    <table>
+      <thead>
+        <tr><th>Tool</th><th>Cost</th><th>Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Runway Pro</td><td>$28/mo</td><td>Video generation</td></tr>
+        <tr><td>Suno Pro</td><td>$10/mo</td><td>Arrangement sketches</td></tr>
+        <tr><td>DaVinci Resolve</td><td>Free</td><td>Editing, color grading</td></tr>
+        <tr><td>Midjourney</td><td>$10/mo</td><td>Visuals, concept art</td></tr>
+        <tr><td>FilmConvert Nitrate</td><td>$159 (once)</td><td>Film stock emulation</td></tr>
+        <tr style="border-top: 2px solid var(--ink)"><td><strong>Monthly total</strong></td><td><strong>~$48/mo</strong></td><td>+ $159 one-time</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- RUSSIAN -->
+  <div class="lang-ru">
+    <h2>Ваша дорожная карта</h2>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-period">Месяцы 1&ndash;3 &middot; Фундамент</div>
+        <ul>
+          <li>Запустить Substack или Patreon для поэзии (начать строить прямую аудиторию)</li>
+          <li>Настроить Bandcamp для музыкальных релизов</li>
+          <li>Курировать Instagram как визуальное портфолио</li>
+          <li>Разместить музыкальный каталог в 2-3 синк-библиотеках (Musicbed, Marmoset)</li>
+          <li>Подать на первые 5-10 грантов и резиденций</li>
+          <li>Экспериментировать с ИИ-инструментами для видео (Runway, MiniMax) &mdash; понять, что работает для вашего стиля</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-period">Месяцы 3&ndash;12 &middot; Первые работы</div>
+        <ul>
+          <li>Создать 1-2 короткометражки (поэтическое кино) с минимальным бюджетом, миксуя ИИ-сгенерированные кадры с реальными</li>
+          <li>Подать на ZEBRA, Oberhausen, Ann Arbor + топ-фестивали (Cannes shorts, Berlin shorts)</li>
+          <li>Запустить YouTube для эссе / бэкстейджа (не сами фильмы)</li>
+          <li>Самиздатом издать рукодельный чапбук (лимитированное издание, арт-объект)</li>
+          <li>Подать на первые конкурсы книжных премий (10-20 в год)</li>
+          <li>Подключить DistroKid &mdash; разместить музыку на всех стриминговых платформах</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-period">Год 1&ndash;3 &middot; Наращивание присутствия</div>
+        <ul>
+          <li>Войти в галерейный мир через проектные пространства и групповые выставки (видеоинсталляции)</li>
+          <li>Развивать мультимедийные перформансы (живая музыка + видеопроекция + чтение стихов)</li>
+          <li>Вести воркшопы: поэтическое кино, философский кинематограф, мультимедийное искусство</li>
+          <li>Двигаться к коллаборациям с брендами (люксовые бренды заказывают арт-фильмы)</li>
+          <li>Искать сейлз-агента для дистрибуции фильмов (после фестивального трек-рекорда)</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-period">Год 3&ndash;7 &middot; Устойчивость</div>
+        <ul>
+          <li>Галерейное представительство для видеоарта (тиражи продаются по $1,000-30,000)</li>
+          <li>Полнометражный фильм через фонды копродукции (Hubert Bals, CNC, Eurimages)</li>
+          <li>Университетская позиция при желании (самый стабильный доход, 50-70% дохода многих арт-режиссёров)</li>
+          <li>Полноценный поэтический сборник через крупное издательство</li>
+          <li>Дистрибуция через MUBI / Criterion Channel</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Реалистичная финансовая модель (первые 3-5 лет)</h3>
+    <table>
+      <thead>
+        <tr><th>Источник дохода</th><th>Годовой диапазон</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Преподавание / воркшопы</td><td>$5,000 &ndash; 20,000</td></tr>
+        <tr><td>Гранты (1-2 в год)</td><td>$5,000 &ndash; 25,000</td></tr>
+        <tr><td>Patreon / Substack</td><td>$1,200 &ndash; 6,000</td></tr>
+        <tr><td>Синк-лицензирование (музыка)</td><td>$500 &ndash; 5,000</td></tr>
+        <tr><td>Фестивальные призы + скрининг-сборы</td><td>$0 &ndash; 10,000</td></tr>
+        <tr><td>Bandcamp + стриминг</td><td>$500 &ndash; 3,000</td></tr>
+        <tr><td>Выступления / чтения</td><td>$1,000 &ndash; 5,000</td></tr>
+        <tr><td>Продажа книг (чапбуки + поэзия)</td><td>$500 &ndash; 2,000</td></tr>
+        <tr><td>Тиражи видеоарта (при галерее)</td><td>$0 &ndash; 10,000</td></tr>
+        <tr><td>Коллаборации с брендами</td><td>$0 &ndash; 15,000</td></tr>
+        <tr style="border-top: 2px solid var(--ink)"><td><strong>Итого</strong></td><td><strong>$13,700 &ndash; 101,000</strong></td></tr>
+      </tbody>
+    </table>
+    <p style="font-style: italic; color: rgba(26,26,24,0.6);">Медианный реалистичный сценарий: $25,000&ndash;40,000/год в первые годы, растущий до $50,000&ndash;80,000 при устойчивой практике и фестивальном успехе.</p>
+
+    <h3>Стартовый бюджет на ИИ-инструменты</h3>
+    <table>
+      <thead>
+        <tr><th>Инструмент</th><th>Стоимость</th><th>Назначение</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Runway Pro</td><td>$28/мес</td><td>Генерация видео</td></tr>
+        <tr><td>Suno Pro</td><td>$10/мес</td><td>Эскизы аранжировок</td></tr>
+        <tr><td>DaVinci Resolve</td><td>Бесплатно</td><td>Монтаж, цветокоррекция</td></tr>
+        <tr><td>Midjourney</td><td>$10/мес</td><td>Визуалы, концепт-арт</td></tr>
+        <tr><td>FilmConvert Nitrate</td><td>$159 (разово)</td><td>Эмуляция плёнки</td></tr>
+        <tr style="border-top: 2px solid var(--ink)"><td><strong>Итого в месяц</strong></td><td><strong>~$48/мес</strong></td><td>+ $159 единоразово</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- TURKISH -->
+  <div class="lang-tr">
+    <h2>Yol Haritaniz</h2>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-period">Ay 1&ndash;3 &middot; Temel</div>
+        <ul>
+          <li>Siiriniz icin Substack veya Patreon baslatin (dogrudan kitle olusturmaya baslayin)</li>
+          <li>Muzik cikislari icin Bandcamp kurun</li>
+          <li>Instagram'i gorsel portfolyonuz olarak kuratlyon</li>
+          <li>Muzik katalogunuzu 2-3 senk kutuphanesine yerlestirin (Musicbed, Marmoset)</li>
+          <li>Ilk 5-10 hibe ve rezidansa basvurun</li>
+          <li>YZ video araclariyla deneyler yapin (Runway, MiniMax) &mdash; tarziniz icin neyin isine yaradigini ogrenin</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-period">Ay 3&ndash;12 &middot; Ilk Eserler</div>
+        <ul>
+          <li>Minimum butceyle 1-2 kisa film (siir filmleri) olusturun, YZ goruntuleri ile gercek goruntuleri karistirarak</li>
+          <li>ZEBRA, Oberhausen, Ann Arbor + ust duzey festivallere basvurun (Cannes kisa, Berlin kisa)</li>
+          <li>Denemeler / kamera arkasi icin YouTube baslatin (filmlerin kendisi degil)</li>
+          <li>El yapimi bir chapbook yayinlayin (sinirli baski, sanat nesnesi)</li>
+          <li>Ilk kitap odulu yarismallarina basvurun (yilda 10-20)</li>
+          <li>DistroKid'e basvurun &mdash; muzigi tum streaming platformlarina yerlestirin</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-period">Yil 1&ndash;3 &middot; Varlik Olusturma</div>
+        <ul>
+          <li>Proje mekanlari ve toplu sergiler araciligiyla galeri dunyasina girin (video enstalasyonlar)</li>
+          <li>Coklu ortam performanslari gelistirin (canli muzik + video projeksiyon + siir okumalari)</li>
+          <li>Atolyeler verin: siirsel sinema, felsefi film yapimi, multimedya sanati</li>
+          <li>Marka is birliklerine dogru ilerleyin (luks markalar sanat filmleri siparis eder)</li>
+          <li>Film dagitimi icin satis ajani arayin (festival gecmisinden sonra)</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-period">Yil 3&ndash;7 &middot; Surdurulebilirlik</div>
+        <ul>
+          <li>Video sanat icin galeri temsilciligi (edisyonlar $1,000-30,000'den satilir)</li>
+          <li>Ortak yapim fonlari araciligiyla uzun metraj film (Hubert Bals, CNC, Eurimages)</li>
+          <li>Istenirse universite pozisyonu (en istikrarli gelir, bircok sanat yonetmeninin gelirinin %50-70'i)</li>
+          <li>Yerlesik bir yayinevinden tam siir koleksiyonu</li>
+          <li>MUBI / Criterion Channel dagitimi</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Gercekci Finansal Model (Ilk 3-5 Yil)</h3>
+    <table>
+      <thead>
+        <tr><th>Gelir Kaynagi</th><th>Yillik Aralik</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Ogretim / atolyeler</td><td>$5,000 &ndash; 20,000</td></tr>
+        <tr><td>Hibeler (yilda 1-2)</td><td>$5,000 &ndash; 25,000</td></tr>
+        <tr><td>Patreon / Substack</td><td>$1,200 &ndash; 6,000</td></tr>
+        <tr><td>Senkronizasyon lisanslama (muzik)</td><td>$500 &ndash; 5,000</td></tr>
+        <tr><td>Festival odulleri + gosterim ucretleri</td><td>$0 &ndash; 10,000</td></tr>
+        <tr><td>Bandcamp + streaming</td><td>$500 &ndash; 3,000</td></tr>
+        <tr><td>Performanslar / okumalar</td><td>$1,000 &ndash; 5,000</td></tr>
+        <tr><td>Kitap satislari (chapbook + siir)</td><td>$500 &ndash; 2,000</td></tr>
+        <tr><td>Video sanat edisyonlari (galeri varsa)</td><td>$0 &ndash; 10,000</td></tr>
+        <tr><td>Marka is birlikleri</td><td>$0 &ndash; 15,000</td></tr>
+        <tr style="border-top: 2px solid var(--ink)"><td><strong>Toplam</strong></td><td><strong>$13,700 &ndash; 101,000</strong></td></tr>
+      </tbody>
+    </table>
+    <p style="font-style: italic; color: rgba(26,26,24,0.6);">Medyan gercekci senaryo: Ilk yillarda $25,000&ndash;40,000/yil, surdurulebilir pratik ve festival basarisiyla $50,000&ndash;80,000'e yukselen.</p>
+
+    <h3>YZ Araclari icin Baslangic Butcesi</h3>
+    <table>
+      <thead>
+        <tr><th>Arac</th><th>Maliyet</th><th>Amac</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Runway Pro</td><td>$28/ay</td><td>Video uretimi</td></tr>
+        <tr><td>Suno Pro</td><td>$10/ay</td><td>Aranjman eskizleri</td></tr>
+        <tr><td>DaVinci Resolve</td><td>Ucretsiz</td><td>Kurgu, renk duzeltme</td></tr>
+        <tr><td>Midjourney</td><td>$10/ay</td><td>Gorseller, konsept sanat</td></tr>
+        <tr><td>FilmConvert Nitrate</td><td>$159 (tek)</td><td>Film stoku emulasyonu</td></tr>
+        <tr style="border-top: 2px solid var(--ink)"><td><strong>Aylik toplam</strong></td><td><strong>~$48/ay</strong></td><td>+ $159 tek seferlik</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <p>
+    <span class="l-en">Research compiled March 2026 &middot; A starting point, not a final answer</span>
+    <span class="l-ru">Исследование подготовлено в марте 2026 &middot; Отправная точка, не окончательный ответ</span>
+    <span class="l-tr">Arastirma Mart 2026'da derlendi &middot; Bir baslangic noktasi, nihai bir cevap degil</span>
+  </p>
+</footer>
+
+<!-- ===================== LANGUAGE SWITCHER JS ===================== -->
+<script>
+(function() {
+  var STORAGE_KEY = 'artist-map-lang';
+  var DEFAULT_LANG = 'en';
+  var VALID = ['en', 'ru', 'tr'];
+
+  function setLang(lang) {
+    if (VALID.indexOf(lang) === -1) lang = DEFAULT_LANG;
+    document.body.setAttribute('data-lang', lang);
+    var buttons = document.querySelectorAll('.lang-switcher button');
+    buttons.forEach(function(btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-set-lang') === lang);
+    });
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch(e) {}
+    document.documentElement.lang = lang;
+    // Update page title
+    var titles = {
+      en: 'The Artist\u2019s Map \u2014 Monetizing Philosophical Art in the AI Age',
+      ru: '\u041a\u0430\u0440\u0442\u0430 \u0445\u0443\u0434\u043e\u0436\u043d\u0438\u043a\u0430 \u2014 \u041c\u043e\u043d\u0435\u0442\u0438\u0437\u0430\u0446\u0438\u044f \u0444\u0438\u043b\u043e\u0441\u043e\u0444\u0441\u043a\u043e\u0433\u043e \u0438\u0441\u043a\u0443\u0441\u0441\u0442\u0432\u0430 \u0432 \u044d\u043f\u043e\u0445\u0443 \u0418\u0418',
+      tr: 'Sanat\u00e7\u0131n\u0131n Haritas\u0131 \u2014 Yapay Zeka \u00c7a\u011f\u0131nda Felsefi Sanat\u0131 Gelire D\u00f6n\u00fc\u015ft\u00fcrmek'
+    };
+    document.title = titles[lang] || titles.en;
+  }
+
+  // Init: read from localStorage or default
+  var saved = DEFAULT_LANG;
+  try { saved = localStorage.getItem(STORAGE_KEY) || DEFAULT_LANG; } catch(e) {}
+  setLang(saved);
+
+  // Button clicks
+  document.querySelector('.lang-switcher').addEventListener('click', function(e) {
+    var btn = e.target.closest('button[data-set-lang]');
+    if (!btn) return;
+    setLang(btn.getAttribute('data-set-lang'));
+  });
+})();
+</script>
+
+</body>
+</html>
